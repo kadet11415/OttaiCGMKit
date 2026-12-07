@@ -1,0 +1,28 @@
+name: OttaiCGMKit
+options:
+  bundleIdPrefix: org.loopkit
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.1"
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGN_IDENTITY: ""
+    SUPPORTS_MACCATALYST: "NO"
+targets:
+  OttaiCGMKit:
+    type: framework
+    platform: iOS
+    sources:
+      - OttaiCGMKit/Protocol
+      - OttaiCGMKit/Support
+      - OttaiCGMKit/OSLog.swift
+      - OttaiCGMKit/Shim.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.loopkit.OttaiCGMKit
+        DEFINES_MODULE: "YES"
+        PRODUCT_NAME: OttaiCGMKit
+        SKIP_INSTALL: "YES"
+        ENABLE_TESTABILITY: "YES"
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @loader_path/Frameworks"

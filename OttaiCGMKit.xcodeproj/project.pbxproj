@@ -1,0 +1,1100 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02276A55E90CD8C3FDE859E2 /* GlucoseData+Smoothable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 517BDECFE69A0CC20C8B467D /* GlucoseData+Smoothable.swift */; };
+		026041E041F3764B80541365 /* CGMTransmitterDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2E0156656A2C745D55BF87 /* CGMTransmitterDelegate.swift */; };
+		0D02DFFF6156663A3E6B648B /* OSLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61DA4C5232419EC5EEC363D /* OSLog.swift */; };
+		1488048B9BA42431787F6FCD /* HKUnit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ABA858D74147A111716EFAF /* HKUnit.swift */; };
+		154F425CCA7CBB9E9CD6B2FC /* OttaiCGMKit.h in Headers */ = {isa = PBXBuildFile; fileRef = BF9336586D6A2B0FC12AC17F /* OttaiCGMKit.h */; };
+		1A1B91DAC1CA8298B12CC2D5 /* OttaiRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA710F97CEFD199DE6337AF1 /* OttaiRegistry.swift */; };
+		1A29F4C9B424D1F124AF0F49 /* CGMOttaiTransmitter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01F4D3AEB2519690805E9079 /* CGMOttaiTransmitter.swift */; };
+		1CEC1368C5D514567A59A203 /* LoopKitUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4B1CB5C524941C35E77E8E70 /* LoopKitUI.framework */; };
+		1E74236602240B1BD4523436 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BE9277EBABE579B27FA244BD /* Foundation.framework */; };
+		1EABE6F7D4CFA7AF6F8BF5D5 /* OSLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D4231FDD655A4C56C9D7F1F /* OSLog.swift */; };
+		24895CE507E780A017722E14 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BE9277EBABE579B27FA244BD /* Foundation.framework */; };
+		2941BC9AD2B0F7B6E3E03600 /* XdripError.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2FE9B044D85D59327FF378C /* XdripError.swift */; };
+		2AB2D8D3247EBE89712D5B0A /* CBPeripheralState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0DA04D75F17EC54208D51E9 /* CBPeripheralState.swift */; };
+		2BB3C7D3746B0333EDA7CC47 /* OttaiCGMKitUI.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 6E86857BA678DA72D85C1C6B /* OttaiCGMKitUI.framework */; };
+		2ECB1662FDF92B2EA3FE3229 /* OttaiSyaiClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62C82C9D79AA6FB240C6BAC2 /* OttaiSyaiClient.swift */; };
+		3413318F7DA06E625953A487 /* OttaiNetSecurity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F034E1A5298C460FB5C4593E /* OttaiNetSecurity.swift */; };
+		41B8D7AAE634EACB632A4425 /* OttaiMethodDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4665FCFAED78EFB8929B8A20 /* OttaiMethodDefaults.swift */; };
+		45ED9767B548E31980333EA2 /* Locked.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E7010BFF64E86C96D9EA211 /* Locked.swift */; };
+		480CAA5941C810D1408589A1 /* OttaiGlobalContract.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB422341036DF3257B7A2ED5 /* OttaiGlobalContract.swift */; };
+		4893F6BDE17A76746D3E68A9 /* OttaiBleAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4E73B5EF70FF6C348480E52 /* OttaiBleAuth.swift */; };
+		4AB1047D69E50840CAFF54D8 /* OttaiCGMKitUI.h in Headers */ = {isa = PBXBuildFile; fileRef = 0FDA81E957121F0945BA0AB7 /* OttaiCGMKitUI.h */; };
+		502FE0B6A61681603B966013 /* OttaiOutputFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9497103362C75D18D5126952 /* OttaiOutputFilter.swift */; };
+		516B84374B5E2545C46235F4 /* OSLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC59A22E1C6DA618F8C6DC28 /* OSLog.swift */; };
+		53D1D7E2D1E6643756081E4C /* OttaiCloudClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EBE89224109D0783DCBC2EC /* OttaiCloudClient.swift */; };
+		55C743401A725D380593F182 /* OttaiCGMManager+Delegates.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7D1A514D826C4A0A0A00F81 /* OttaiCGMManager+Delegates.swift */; };
+		61F1685AD2C20C78C9FFDDD2 /* OttaiOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A838C47E3EA0401626681896 /* OttaiOnboardingView.swift */; };
+		F00D400000000000000000A2 /* OttaiQRScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00D400000000000000000A1 /* OttaiQRScannerView.swift */; };
+		3B232EB0B5CD49CCB173C81D /* OttaiCGMManager+Cloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82095D4A0764D2799461C49E /* OttaiCGMManager+Cloud.swift */; };
+		560B9660EC10CC34A1E5A9A2 /* OttaiPhoneNumber.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC5DD4FCE78B7CF44E47B84C /* OttaiPhoneNumber.swift */; };
+		568C9E7DED0E04F7C0D513DF /* OttaiCGMKit.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3AB25821A7944638077BC43B /* OttaiCGMKit.framework */; };
+		5C0B1C174543F2ACFF351B58 /* Data.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89A1904F2152863B19CD5E49 /* Data.swift */; };
+		5D09FC6E44C82142291DD38D /* SavitzkyGolaySmoothableArray.swift in Sources */ = {isa = PBXBuildFile; fileRef = B83CF6271A5535F88249FC11 /* SavitzkyGolaySmoothableArray.swift */; };
+		5D7FB4BF7CD6A5432D125F43 /* OttaiCGMKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3AB25821A7944638077BC43B /* OttaiCGMKit.framework */; };
+		6002207C4A864F69F34A47E5 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E4C6C202D855D9B05DE15FD4 /* Localizable.xcstrings */; };
+
+		660A1AD31D86C9F36F228670 /* Image.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3C9F88FCE942F594BADCB62 /* Image.swift */; };
+		69D9EE76FDE69CFCF279A8D3 /* OttaiRegionalTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1EB869C6D9107700DC24C7F /* OttaiRegionalTransport.swift */; };
+		6B4DDA8B98914F05E76CCBAC /* OttaiSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A4148CAF11CF3A17006A811 /* OttaiSettingsView.swift */; };
+		6E68AAAEC18146A0A2DEBCB9 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BE9277EBABE579B27FA244BD /* Foundation.framework */; };
+		79EF39F19EB85758A5C9CDC9 /* OttaiAccountSensors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21F77FA01D0CE56F91710A3C /* OttaiAccountSensors.swift */; };
+		84D0A461F24AC786C6EC7755 /* OttaiParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = B603D812FDA0909F9C3697F9 /* OttaiParser.swift */; };
+		8B40CAF0A96FEB7359D7D18E /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BE9277EBABE579B27FA244BD /* Foundation.framework */; };
+		8C76778D3EA53C598EF40B07 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 0B0DBC5B6E1147E8811F6C3F /* Localizable.xcstrings */; };
+		8E81B0A3A1B2016BDABDEF5D /* OttaiCloudUploader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 061FA9606BBEB9EA5CD65387 /* OttaiCloudUploader.swift */; };
+		90D757BB01AD381D5522655D /* BluetoothTransmitter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C51709CD13E277CEE6BEB474 /* BluetoothTransmitter.swift */; };
+		9118C05C25823B95F3DA394E /* OttaiCGMManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F5684C36F98A11995A2D551 /* OttaiCGMManager.swift */; };
+		93958806F7E2286EFA5E5385 /* ConstantsLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 726732A99432FD20497170E2 /* ConstantsLog.swift */; };
+		97AB4F8C3A36819CF92B0368 /* LoopKitUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4B1CB5C524941C35E77E8E70 /* LoopKitUI.framework */; };
+		99BA75AB6839DA5F8D8E0AF1 /* OttaiConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = F27F45AC919FC5A7546DEB8A /* OttaiConstants.swift */; };
+
+		A21FB0D171ECA9B8A3D87A77 /* Int.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBDB37EB12F252D3EC3EBDB1 /* Int.swift */; };
+		A665B958B53B2863AA7E1452 /* OttaiCGMKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3AB25821A7944638077BC43B /* OttaiCGMKit.framework */; };
+		ABEDF7502AC596710E7EB189 /* OttaiCGMManager+UI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87611861F15D9A5B81734E00 /* OttaiCGMManager+UI.swift */; };
+		AFBA013E15CEA39C8BE5A6FB /* OttaiV3BootstrapPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65DB44D559F362A9DA70F24C /* OttaiV3BootstrapPolicy.swift */; };
+		B4767A5814A7102000A0DE47 /* OttaiCGMKitStartupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84BEF632B9B03B30492F0A92 /* OttaiCGMKitStartupView.swift */; };
+		B4DD880564EA65A6C3572ED3 /* OttaiNFCWake.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CEFA615C862515FF14D8D17 /* OttaiNFCWake.swift */; };
+		BD74B5BF1F8E8178753BB27C /* OttaiUICoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5421C4A2A38FFB6E9668EA72 /* OttaiUICoordinator.swift */; };
+		BF64D134605493AA4FFCE5DC /* CBManagerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84E1EA9DD35D83C9F161FB4F /* CBManagerState.swift */; };
+		C355A4FDE3449066A1EADF24 /* TimeInterval.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17D8DBF1CEF7DF0DB266D207 /* TimeInterval.swift */; };
+		C5B3F5AA2FB3CF0088D19BEF /* OttaiLoginFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 027BA817328B6B6E1FD8EA9D /* OttaiLoginFlow.swift */; };
+		C6B95DA086F55AD908276F7B /* Shim.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2149BC405CC0490B71E305AC /* Shim.swift */; };
+		C799B37D36DE5C0DEBDF9695 /* OttaiSecureHTTP.swift in Sources */ = {isa = PBXBuildFile; fileRef = E55A5F7B6BF40B46F8D4FDC2 /* OttaiSecureHTTP.swift */; };
+		CCEB9AAFDFBC417E0BE68645 /* Bundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 518D2E46A6564A50F5FC48F7 /* Bundle.swift */; };
+		CF2869374DEA999F85A1D09F /* OttaiCGMKitPlugin.h in Headers */ = {isa = PBXBuildFile; fileRef = 46AB3DD3602BFD9C9A9875B7 /* OttaiCGMKitPlugin.h */; };
+		D28CFD53DB48F0F203397FE7 /* LocalizedString.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88E8A5557D29344F43E07211 /* LocalizedString.swift */; };
+		D295901342528CF549D8D54E /* Trace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28708255F1238CFB869D6028 /* Trace.swift */; };
+		D8EA48B9EF098774CDEA6002 /* OttaiCrypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD9B2DB1CEFC4A2B0DC4610 /* OttaiCrypto.swift */; };
+		DAF5360093A23C57468EBC43 /* CGMSensorType.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA9638A15C368C84D3A4EAA6 /* CGMSensorType.swift */; };
+		E1AAF2D7A0CC66CC8D7BED4A /* OttaiCGMKitUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6E86857BA678DA72D85C1C6B /* OttaiCGMKitUI.framework */; };
+		E3CDF828AD764F9318A31B6A /* OttaiCGMKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3AB25821A7944638077BC43B /* OttaiCGMKit.framework */; };
+		E76BC7702AC1EEBD8FBCDCB9 /* OttaiFormula.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A26979C08CA85ED0AC98A0D /* OttaiFormula.swift */; };
+		EAC0D7F8C684CF70103CB05E /* BluetoothTransmitterDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C55377FCA8DE39273D2D681 /* BluetoothTransmitterDelegate.swift */; };
+		EBAFC0BBC5DB0944D49AED38 /* OttaiCGMKitPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AAFBDDA7CEA9B6389D8D019 /* OttaiCGMKitPlugin.swift */; };
+		F75357253C69FA2FDD0E04FE /* TransmitterBatteryInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82FB0EB033AD006C7F5EE33B /* TransmitterBatteryInfo.swift */; };
+		F9B8E003FB4AEFA93F1526AB /* CGMTransmitter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25DBC53DAB622FFAB5155A3D /* CGMTransmitter.swift */; };
+		FD079CAC32581D0F919CE34E /* GlucoseData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14E2EDCE8D5B4359A90E71F4 /* GlucoseData.swift */; };
+		FE2FBF579B69D3737977906B /* LocalizedString.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A48E3DD28F02D54C90AC42D /* LocalizedString.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		53A741B98335729550E85409 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C70F19A5C50BC262448DF26F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B2AC795462A2B500BDDCE2DB;
+			remoteInfo = OttaiCGMKit;
+		};
+		6E55CC85CB23C128217F9F18 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C70F19A5C50BC262448DF26F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B2AC795462A2B500BDDCE2DB;
+			remoteInfo = OttaiCGMKit;
+		};
+		C2E4B6D0D866B70047F0DBDF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C70F19A5C50BC262448DF26F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B2AC795462A2B500BDDCE2DB;
+			remoteInfo = OttaiCGMKit;
+		};
+		F4832B2CA0EB315E56DA182E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C70F19A5C50BC262448DF26F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 82D8A2200897CBF40DC14898;
+			remoteInfo = OttaiCGMKitUI;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		1C1122936954AEA8B5CA49AF /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				568C9E7DED0E04F7C0D513DF /* OttaiCGMKit.framework in Embed Frameworks */,
+				2BB3C7D3746B0333EDA7CC47 /* OttaiCGMKitUI.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		01F4D3AEB2519690805E9079 /* CGMOttaiTransmitter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CGMOttaiTransmitter.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/CGMOttaiTransmitter.swift; sourceTree = "<group>"; };
+		027BA817328B6B6E1FD8EA9D /* OttaiLoginFlow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiLoginFlow.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiLoginFlow.swift; sourceTree = "<group>"; };
+		061FA9606BBEB9EA5CD65387 /* OttaiCloudUploader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiCloudUploader.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiCloudUploader.swift; sourceTree = "<group>"; };
+		0B0DBC5B6E1147E8811F6C3F /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; name = Localizable.xcstrings; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Localizable.xcstrings; sourceTree = "<group>"; };
+		0C55377FCA8DE39273D2D681 /* BluetoothTransmitterDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BluetoothTransmitterDelegate.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/BLE/BluetoothTransmitterDelegate.swift; sourceTree = "<group>"; };
+		0FDA81E957121F0945BA0AB7 /* OttaiCGMKitUI.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = OttaiCGMKitUI.h; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitUI/OttaiCGMKitUI.h; sourceTree = "<group>"; };
+		14E2EDCE8D5B4359A90E71F4 /* GlucoseData.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GlucoseData.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/BLE/GlucoseData.swift; sourceTree = "<group>"; };
+		17D8DBF1CEF7DF0DB266D207 /* TimeInterval.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TimeInterval.swift; path = ../../LoopWorkspace/OttaiCGMKit/Common/TimeInterval.swift; sourceTree = "<group>"; };
+		1AAFBDDA7CEA9B6389D8D019 /* OttaiCGMKitPlugin.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiCGMKitPlugin.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitPlugin/OttaiCGMKitPlugin.swift; sourceTree = "<group>"; };
+		1CEFA615C862515FF14D8D17 /* OttaiNFCWake.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiNFCWake.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiNFCWake.swift; sourceTree = "<group>"; };
+		1EBE89224109D0783DCBC2EC /* OttaiCloudClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiCloudClient.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiCloudClient.swift; sourceTree = "<group>"; };
+		1F5684C36F98A11995A2D551 /* OttaiCGMManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiCGMManager.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Adapter/OttaiCGMManager.swift; sourceTree = "<group>"; };
+		2149BC405CC0490B71E305AC /* Shim.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Shim.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Shim.swift; sourceTree = "<group>"; };
+		21F77FA01D0CE56F91710A3C /* OttaiAccountSensors.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiAccountSensors.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiAccountSensors.swift; sourceTree = "<group>"; };
+		25DBC53DAB622FFAB5155A3D /* CGMTransmitter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CGMTransmitter.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/BLE/CGMTransmitter.swift; sourceTree = "<group>"; };
+		28708255F1238CFB869D6028 /* Trace.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Trace.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Support/Trace.swift; sourceTree = "<group>"; };
+		3491B5F0FE03EE2E3FC018FA /* OttaiCGMKitPlugin.loopplugin */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = OttaiCGMKitPlugin.loopplugin; sourceTree = BUILT_PRODUCTS_DIR; };
+		3AB25821A7944638077BC43B /* OttaiCGMKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = OttaiCGMKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		4665FCFAED78EFB8929B8A20 /* OttaiMethodDefaults.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiMethodDefaults.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiMethodDefaults.swift; sourceTree = "<group>"; };
+		46AB3DD3602BFD9C9A9875B7 /* OttaiCGMKitPlugin.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = OttaiCGMKitPlugin.h; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitPlugin/OttaiCGMKitPlugin.h; sourceTree = "<group>"; };
+		4A26979C08CA85ED0AC98A0D /* OttaiFormula.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiFormula.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiFormula.swift; sourceTree = "<group>"; };
+		4B1CB5C524941C35E77E8E70 /* LoopKitUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = LoopKitUI.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D4231FDD655A4C56C9D7F1F /* OSLog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OSLog.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/OSLog.swift; sourceTree = "<group>"; };
+		517BDECFE69A0CC20C8B467D /* GlucoseData+Smoothable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "GlucoseData+Smoothable.swift"; path = "../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/BLE/GlucoseData+Smoothable.swift"; sourceTree = "<group>"; };
+		518D2E46A6564A50F5FC48F7 /* Bundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Bundle.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitUI/Extensions/Bundle.swift; sourceTree = "<group>"; };
+		5421C4A2A38FFB6E9668EA72 /* OttaiUICoordinator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiUICoordinator.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitUI/OttaiUICoordinator.swift; sourceTree = "<group>"; };
+		62C82C9D79AA6FB240C6BAC2 /* OttaiSyaiClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiSyaiClient.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiSyaiClient.swift; sourceTree = "<group>"; };
+		65DB44D559F362A9DA70F24C /* OttaiV3BootstrapPolicy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiV3BootstrapPolicy.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiV3BootstrapPolicy.swift; sourceTree = "<group>"; };
+
+		6B833970F07BFFFA1696A9FB /* OttaiCGMKitTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; path = OttaiCGMKitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6E86857BA678DA72D85C1C6B /* OttaiCGMKitUI.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = OttaiCGMKitUI.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		726732A99432FD20497170E2 /* ConstantsLog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstantsLog.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Support/ConstantsLog.swift; sourceTree = "<group>"; };
+		7A48E3DD28F02D54C90AC42D /* LocalizedString.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LocalizedString.swift; path = ../../LoopWorkspace/OttaiCGMKit/Common/LocalizedString.swift; sourceTree = "<group>"; };
+		7E7010BFF64E86C96D9EA211 /* Locked.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Locked.swift; path = ../../LoopWorkspace/OttaiCGMKit/Common/Locked.swift; sourceTree = "<group>"; };
+		82FB0EB033AD006C7F5EE33B /* TransmitterBatteryInfo.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TransmitterBatteryInfo.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/BLE/TransmitterBatteryInfo.swift; sourceTree = "<group>"; };
+		84BEF632B9B03B30492F0A92 /* OttaiCGMKitStartupView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiCGMKitStartupView.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitUI/Views/OttaiCGMKitStartupView.swift; sourceTree = "<group>"; };
+		84E1EA9DD35D83C9F161FB4F /* CBManagerState.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CBManagerState.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Support/CBManagerState.swift; sourceTree = "<group>"; };
+		87611861F15D9A5B81734E00 /* OttaiCGMManager+UI.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "OttaiCGMManager+UI.swift"; path = "../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitUI/OttaiCGMManager+UI.swift"; sourceTree = "<group>"; };
+		88E8A5557D29344F43E07211 /* LocalizedString.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LocalizedString.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitUI/LocalizedString.swift; sourceTree = "<group>"; };
+		89A1904F2152863B19CD5E49 /* Data.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Data.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Support/Data.swift; sourceTree = "<group>"; };
+		8E0487A73E1B7D5C89E4A9C5 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = Info.plist; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitPlugin/Info.plist; sourceTree = "<group>"; };
+		8FD9B2DB1CEFC4A2B0DC4610 /* OttaiCrypto.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiCrypto.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiCrypto.swift; sourceTree = "<group>"; };
+		9497103362C75D18D5126952 /* OttaiOutputFilter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiOutputFilter.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiOutputFilter.swift; sourceTree = "<group>"; };
+		9A4148CAF11CF3A17006A811 /* OttaiSettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiSettingsView.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitUI/OttaiSettingsView.swift; sourceTree = "<group>"; };
+		9ABA858D74147A111716EFAF /* HKUnit.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HKUnit.swift; path = ../../LoopWorkspace/OttaiCGMKit/Common/HKUnit.swift; sourceTree = "<group>"; };
+		A61DA4C5232419EC5EEC363D /* OSLog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OSLog.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitUI/OSLog.swift; sourceTree = "<group>"; };
+		AB422341036DF3257B7A2ED5 /* OttaiGlobalContract.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiGlobalContract.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiGlobalContract.swift; sourceTree = "<group>"; };
+		B0DA04D75F17EC54208D51E9 /* CBPeripheralState.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CBPeripheralState.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Support/CBPeripheralState.swift; sourceTree = "<group>"; };
+		B3C9F88FCE942F594BADCB62 /* Image.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Image.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitUI/Extensions/Image.swift; sourceTree = "<group>"; };
+		B603D812FDA0909F9C3697F9 /* OttaiParser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiParser.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiParser.swift; sourceTree = "<group>"; };
+		B83CF6271A5535F88249FC11 /* SavitzkyGolaySmoothableArray.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SavitzkyGolaySmoothableArray.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Support/SavitzkyGolaySmoothableArray.swift; sourceTree = "<group>"; };
+		BA710F97CEFD199DE6337AF1 /* OttaiRegistry.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiRegistry.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiRegistry.swift; sourceTree = "<group>"; };
+		BE9277EBABE579B27FA244BD /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		BF9336586D6A2B0FC12AC17F /* OttaiCGMKit.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = OttaiCGMKit.h; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/OttaiCGMKit.h; sourceTree = "<group>"; };
+		C1EB869C6D9107700DC24C7F /* OttaiRegionalTransport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiRegionalTransport.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiRegionalTransport.swift; sourceTree = "<group>"; };
+		C51709CD13E277CEE6BEB474 /* BluetoothTransmitter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BluetoothTransmitter.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/BLE/BluetoothTransmitter.swift; sourceTree = "<group>"; };
+		CA9638A15C368C84D3A4EAA6 /* CGMSensorType.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CGMSensorType.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/BLE/CGMSensorType.swift; sourceTree = "<group>"; };
+		D2FE9B044D85D59327FF378C /* XdripError.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = XdripError.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Support/XdripError.swift; sourceTree = "<group>"; };
+		D7D1A514D826C4A0A0A00F81 /* OttaiCGMManager+Delegates.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "OttaiCGMManager+Delegates.swift"; path = "../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Adapter/OttaiCGMManager+Delegates.swift"; sourceTree = "<group>"; };
+		A838C47E3EA0401626681896 /* OttaiOnboardingView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiOnboardingView.swift; path = "../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitUI/OttaiOnboardingView.swift"; sourceTree = "<group>"; };
+		F00D400000000000000000A1 /* OttaiQRScannerView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiQRScannerView.swift; path = "../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitUI/OttaiQRScannerView.swift"; sourceTree = "<group>"; };
+		82095D4A0764D2799461C49E /* OttaiCGMManager+Cloud.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "OttaiCGMManager+Cloud.swift"; path = "../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Adapter/OttaiCGMManager+Cloud.swift"; sourceTree = "<group>"; };
+		DC5DD4FCE78B7CF44E47B84C /* OttaiPhoneNumber.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiPhoneNumber.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiPhoneNumber.swift; sourceTree = "<group>"; };
+		E4C6C202D855D9B05DE15FD4 /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; name = Localizable.xcstrings; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitUI/Localizable.xcstrings; sourceTree = "<group>"; };
+		E4E73B5EF70FF6C348480E52 /* OttaiBleAuth.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiBleAuth.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiBleAuth.swift; sourceTree = "<group>"; };
+		E55A5F7B6BF40B46F8D4FDC2 /* OttaiSecureHTTP.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiSecureHTTP.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiSecureHTTP.swift; sourceTree = "<group>"; };
+		EBDB37EB12F252D3EC3EBDB1 /* Int.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Int.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Support/Int.swift; sourceTree = "<group>"; };
+		EE2E0156656A2C745D55BF87 /* CGMTransmitterDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CGMTransmitterDelegate.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/BLE/CGMTransmitterDelegate.swift; sourceTree = "<group>"; };
+		F034E1A5298C460FB5C4593E /* OttaiNetSecurity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiNetSecurity.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiNetSecurity.swift; sourceTree = "<group>"; };
+		F27F45AC919FC5A7546DEB8A /* OttaiConstants.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiConstants.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiConstants.swift; sourceTree = "<group>"; };
+		FC59A22E1C6DA618F8C6DC28 /* OSLog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OSLog.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitPlugin/OSLog.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1F433EE1E2289EBAA88B10C7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E68AAAEC18146A0A2DEBCB9 /* Foundation.framework in Frameworks */,
+				A665B958B53B2863AA7E1452 /* OttaiCGMKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1FA593C69F1249AA9862BC5E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8B40CAF0A96FEB7359D7D18E /* Foundation.framework in Frameworks */,
+				1CEC1368C5D514567A59A203 /* LoopKitUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2CF0E41489CCA42B7662A704 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1E74236602240B1BD4523436 /* Foundation.framework in Frameworks */,
+				97AB4F8C3A36819CF92B0368 /* LoopKitUI.framework in Frameworks */,
+				5D7FB4BF7CD6A5432D125F43 /* OttaiCGMKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8C1A422587E83A6810D86DC5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				24895CE507E780A017722E14 /* Foundation.framework in Frameworks */,
+				E3CDF828AD764F9318A31B6A /* OttaiCGMKit.framework in Frameworks */,
+				E1AAF2D7A0CC66CC8D7BED4A /* OttaiCGMKitUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0022117EB03B90F1F90725B9 /* OttaiCGMKitTests */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = OttaiCGMKitTests;
+			sourceTree = "<group>";
+		};
+		03FE435DE03B821C50681669 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				BE9277EBABE579B27FA244BD /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		423BEAABA8FA078F3E734166 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5E5CCDE024A8231D5B09CF79 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				03FE435DE03B821C50681669 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		6913F7DD9BF2933D8064182C /* OttaiCGMKitPlugin */ = {
+			isa = PBXGroup;
+			children = (
+				FC59A22E1C6DA618F8C6DC28 /* OSLog.swift */,
+				1AAFBDDA7CEA9B6389D8D019 /* OttaiCGMKitPlugin.swift */,
+				46AB3DD3602BFD9C9A9875B7 /* OttaiCGMKitPlugin.h */,
+				8E0487A73E1B7D5C89E4A9C5 /* Info.plist */,
+			);
+			name = OttaiCGMKitPlugin;
+			sourceTree = "<group>";
+		};
+		9B8D22FA08A6F10BCEF726BE /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				4B1CB5C524941C35E77E8E70 /* LoopKitUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		9C84DCC3B69F3389AFFECAE6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3AB25821A7944638077BC43B /* OttaiCGMKit.framework */,
+				6E86857BA678DA72D85C1C6B /* OttaiCGMKitUI.framework */,
+				3491B5F0FE03EE2E3FC018FA /* OttaiCGMKitPlugin.loopplugin */,
+				6B833970F07BFFFA1696A9FB /* OttaiCGMKitTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A614DE41AE1EACCB4A3F9C96 /* OttaiCGMKit */ = {
+			isa = PBXGroup;
+			children = (
+				D7D1A514D826C4A0A0A00F81 /* OttaiCGMManager+Delegates.swift */,
+				82095D4A0764D2799461C49E /* OttaiCGMManager+Cloud.swift */,
+				1F5684C36F98A11995A2D551 /* OttaiCGMManager.swift */,
+				4D4231FDD655A4C56C9D7F1F /* OSLog.swift */,
+				C51709CD13E277CEE6BEB474 /* BluetoothTransmitter.swift */,
+				0C55377FCA8DE39273D2D681 /* BluetoothTransmitterDelegate.swift */,
+				CA9638A15C368C84D3A4EAA6 /* CGMSensorType.swift */,
+				25DBC53DAB622FFAB5155A3D /* CGMTransmitter.swift */,
+				EE2E0156656A2C745D55BF87 /* CGMTransmitterDelegate.swift */,
+				517BDECFE69A0CC20C8B467D /* GlucoseData+Smoothable.swift */,
+				14E2EDCE8D5B4359A90E71F4 /* GlucoseData.swift */,
+				82FB0EB033AD006C7F5EE33B /* TransmitterBatteryInfo.swift */,
+				01F4D3AEB2519690805E9079 /* CGMOttaiTransmitter.swift */,
+				21F77FA01D0CE56F91710A3C /* OttaiAccountSensors.swift */,
+				E4E73B5EF70FF6C348480E52 /* OttaiBleAuth.swift */,
+				1EBE89224109D0783DCBC2EC /* OttaiCloudClient.swift */,
+				061FA9606BBEB9EA5CD65387 /* OttaiCloudUploader.swift */,
+				F27F45AC919FC5A7546DEB8A /* OttaiConstants.swift */,
+				8FD9B2DB1CEFC4A2B0DC4610 /* OttaiCrypto.swift */,
+				4A26979C08CA85ED0AC98A0D /* OttaiFormula.swift */,
+				AB422341036DF3257B7A2ED5 /* OttaiGlobalContract.swift */,
+				027BA817328B6B6E1FD8EA9D /* OttaiLoginFlow.swift */,
+				4665FCFAED78EFB8929B8A20 /* OttaiMethodDefaults.swift */,
+				1CEFA615C862515FF14D8D17 /* OttaiNFCWake.swift */,
+				F034E1A5298C460FB5C4593E /* OttaiNetSecurity.swift */,
+				9497103362C75D18D5126952 /* OttaiOutputFilter.swift */,
+				B603D812FDA0909F9C3697F9 /* OttaiParser.swift */,
+				DC5DD4FCE78B7CF44E47B84C /* OttaiPhoneNumber.swift */,
+				C1EB869C6D9107700DC24C7F /* OttaiRegionalTransport.swift */,
+				BA710F97CEFD199DE6337AF1 /* OttaiRegistry.swift */,
+				E55A5F7B6BF40B46F8D4FDC2 /* OttaiSecureHTTP.swift */,
+				62C82C9D79AA6FB240C6BAC2 /* OttaiSyaiClient.swift */,
+				65DB44D559F362A9DA70F24C /* OttaiV3BootstrapPolicy.swift */,
+				2149BC405CC0490B71E305AC /* Shim.swift */,
+				84E1EA9DD35D83C9F161FB4F /* CBManagerState.swift */,
+				B0DA04D75F17EC54208D51E9 /* CBPeripheralState.swift */,
+				726732A99432FD20497170E2 /* ConstantsLog.swift */,
+				89A1904F2152863B19CD5E49 /* Data.swift */,
+				EBDB37EB12F252D3EC3EBDB1 /* Int.swift */,
+				B83CF6271A5535F88249FC11 /* SavitzkyGolaySmoothableArray.swift */,
+				28708255F1238CFB869D6028 /* Trace.swift */,
+				D2FE9B044D85D59327FF378C /* XdripError.swift */,
+				BF9336586D6A2B0FC12AC17F /* OttaiCGMKit.h */,
+				0B0DBC5B6E1147E8811F6C3F /* Localizable.xcstrings */,
+			);
+			name = OttaiCGMKit;
+			sourceTree = "<group>";
+		};
+		E4096FC4453C85EE6331776A /* OttaiCGMKitUI */ = {
+			isa = PBXGroup;
+			children = (
+				518D2E46A6564A50F5FC48F7 /* Bundle.swift */,
+				B3C9F88FCE942F594BADCB62 /* Image.swift */,
+				88E8A5557D29344F43E07211 /* LocalizedString.swift */,
+				A61DA4C5232419EC5EEC363D /* OSLog.swift */,
+				87611861F15D9A5B81734E00 /* OttaiCGMManager+UI.swift */,
+				9A4148CAF11CF3A17006A811 /* OttaiSettingsView.swift */,
+				A838C47E3EA0401626681896 /* OttaiOnboardingView.swift */,
+				F00D400000000000000000A1 /* OttaiQRScannerView.swift */,
+				5421C4A2A38FFB6E9668EA72 /* OttaiUICoordinator.swift */,
+				84BEF632B9B03B30492F0A92 /* OttaiCGMKitStartupView.swift */,
+				0FDA81E957121F0945BA0AB7 /* OttaiCGMKitUI.h */,
+				E4C6C202D855D9B05DE15FD4 /* Localizable.xcstrings */,
+			);
+			name = OttaiCGMKitUI;
+			sourceTree = "<group>";
+		};
+		E6A8E200DEA6C38B49553145 /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				9ABA858D74147A111716EFAF /* HKUnit.swift */,
+				7A48E3DD28F02D54C90AC42D /* LocalizedString.swift */,
+				7E7010BFF64E86C96D9EA211 /* Locked.swift */,
+				17D8DBF1CEF7DF0DB266D207 /* TimeInterval.swift */,
+			);
+			name = Common;
+			sourceTree = "<group>";
+		};
+		F37693DD86EAF790632EB658 = {
+			isa = PBXGroup;
+			children = (
+				423BEAABA8FA078F3E734166 /* Products */,
+				5E5CCDE024A8231D5B09CF79 /* Frameworks */,
+				9B8D22FA08A6F10BCEF726BE /* Frameworks */,
+				9C84DCC3B69F3389AFFECAE6 /* Products */,
+				A614DE41AE1EACCB4A3F9C96 /* OttaiCGMKit */,
+				E6A8E200DEA6C38B49553145 /* Common */,
+				E4096FC4453C85EE6331776A /* OttaiCGMKitUI */,
+				6913F7DD9BF2933D8064182C /* OttaiCGMKitPlugin */,
+				0022117EB03B90F1F90725B9 /* OttaiCGMKitTests */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		3761758FD803005F98FCD895 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4AB1047D69E50840CAFF54D8 /* OttaiCGMKitUI.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		941B6F8295E61AE0C68953F5 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				154F425CCA7CBB9E9CD6B2FC /* OttaiCGMKit.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CFDA361C9376D72EDFABA0DD /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CF2869374DEA999F85A1D09F /* OttaiCGMKitPlugin.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		82D8A2200897CBF40DC14898 /* OttaiCGMKitUI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1046821061D5BAA63385FE3C /* Build configuration list for PBXNativeTarget "OttaiCGMKitUI" */;
+			buildPhases = (
+				3761758FD803005F98FCD895 /* Headers */,
+				48DAF4500251319C17EB4F53 /* Sources */,
+				2CF0E41489CCA42B7662A704 /* Frameworks */,
+				5BCB3F0461DEFF94871E5963 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				39C0C97BCDB80847A4D582D1 /* PBXTargetDependency */,
+			);
+			name = OttaiCGMKitUI;
+			productName = OttaiCGMKitUI;
+			productReference = 6E86857BA678DA72D85C1C6B /* OttaiCGMKitUI.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		9596D0BF48CEFF863B751FD6 /* OttaiCGMKitPlugin */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 421D8FC9BEC581F1CDA257D6 /* Build configuration list for PBXNativeTarget "OttaiCGMKitPlugin" */;
+			buildPhases = (
+				CFDA361C9376D72EDFABA0DD /* Headers */,
+				20E2108833319268C54A7922 /* Sources */,
+				8C1A422587E83A6810D86DC5 /* Frameworks */,
+				012DA617C20CC9BBE4DA70A5 /* Resources */,
+				1C1122936954AEA8B5CA49AF /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B1E1E831CE64EB8C31F417A8 /* PBXTargetDependency */,
+				CA146B558E7E7D155DCBD2BD /* PBXTargetDependency */,
+			);
+			name = OttaiCGMKitPlugin;
+			productName = OttaiCGMKitPlugin;
+			productReference = 3491B5F0FE03EE2E3FC018FA /* OttaiCGMKitPlugin.loopplugin */;
+			productType = "com.apple.product-type.framework";
+		};
+		B2AC795462A2B500BDDCE2DB /* OttaiCGMKit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FE5F6D8E436A6DB109D6D73D /* Build configuration list for PBXNativeTarget "OttaiCGMKit" */;
+			buildPhases = (
+				941B6F8295E61AE0C68953F5 /* Headers */,
+				E8B5FE0075212118580BAF0E /* Sources */,
+				1FA593C69F1249AA9862BC5E /* Frameworks */,
+				16C2F000B5A8B959DA98165B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OttaiCGMKit;
+			productName = OttaiCGMKit;
+			productReference = 3AB25821A7944638077BC43B /* OttaiCGMKit.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		F575F22D4AD4458F1E22FDB9 /* OttaiCGMKitTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7BD5ACC0802086F8327290BE /* Build configuration list for PBXNativeTarget "OttaiCGMKitTests" */;
+			buildPhases = (
+				C8B6B9A4F026FFB29C19B989 /* Sources */,
+				1F433EE1E2289EBAA88B10C7 /* Frameworks */,
+				BA5D2DB7B6382C8422B23E67 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AF3D8888D8F8798E45805583 /* PBXTargetDependency */,
+			);
+			name = OttaiCGMKitTests;
+			productName = OttaiCGMKitTests;
+			productReference = 6B833970F07BFFFA1696A9FB /* OttaiCGMKitTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C70F19A5C50BC262448DF26F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 179816F2044C818A434181C4 /* Build configuration list for PBXProject "OttaiCGMKit" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = F37693DD86EAF790632EB658;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 423BEAABA8FA078F3E734166 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B2AC795462A2B500BDDCE2DB /* OttaiCGMKit */,
+				82D8A2200897CBF40DC14898 /* OttaiCGMKitUI */,
+				9596D0BF48CEFF863B751FD6 /* OttaiCGMKitPlugin */,
+				F575F22D4AD4458F1E22FDB9 /* OttaiCGMKitTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		012DA617C20CC9BBE4DA70A5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		16C2F000B5A8B959DA98165B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8C76778D3EA53C598EF40B07 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5BCB3F0461DEFF94871E5963 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6002207C4A864F69F34A47E5 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BA5D2DB7B6382C8422B23E67 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		20E2108833319268C54A7922 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				516B84374B5E2545C46235F4 /* OSLog.swift in Sources */,
+				EBAFC0BBC5DB0944D49AED38 /* OttaiCGMKitPlugin.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		48DAF4500251319C17EB4F53 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CCEB9AAFDFBC417E0BE68645 /* Bundle.swift in Sources */,
+				660A1AD31D86C9F36F228670 /* Image.swift in Sources */,
+				D28CFD53DB48F0F203397FE7 /* LocalizedString.swift in Sources */,
+				0D02DFFF6156663A3E6B648B /* OSLog.swift in Sources */,
+				ABEDF7502AC596710E7EB189 /* OttaiCGMManager+UI.swift in Sources */,
+				6B4DDA8B98914F05E76CCBAC /* OttaiSettingsView.swift in Sources */,
+				61F1685AD2C20C78C9FFDDD2 /* OttaiOnboardingView.swift in Sources */,
+				F00D400000000000000000A2 /* OttaiQRScannerView.swift in Sources */,
+				BD74B5BF1F8E8178753BB27C /* OttaiUICoordinator.swift in Sources */,
+				B4767A5814A7102000A0DE47 /* OttaiCGMKitStartupView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C8B6B9A4F026FFB29C19B989 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E8B5FE0075212118580BAF0E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55C743401A725D380593F182 /* OttaiCGMManager+Delegates.swift in Sources */,
+				3B232EB0B5CD49CCB173C81D /* OttaiCGMManager+Cloud.swift in Sources */,
+				9118C05C25823B95F3DA394E /* OttaiCGMManager.swift in Sources */,
+				1EABE6F7D4CFA7AF6F8BF5D5 /* OSLog.swift in Sources */,
+				90D757BB01AD381D5522655D /* BluetoothTransmitter.swift in Sources */,
+				EAC0D7F8C684CF70103CB05E /* BluetoothTransmitterDelegate.swift in Sources */,
+				DAF5360093A23C57468EBC43 /* CGMSensorType.swift in Sources */,
+				F9B8E003FB4AEFA93F1526AB /* CGMTransmitter.swift in Sources */,
+				026041E041F3764B80541365 /* CGMTransmitterDelegate.swift in Sources */,
+				02276A55E90CD8C3FDE859E2 /* GlucoseData+Smoothable.swift in Sources */,
+				FD079CAC32581D0F919CE34E /* GlucoseData.swift in Sources */,
+				F75357253C69FA2FDD0E04FE /* TransmitterBatteryInfo.swift in Sources */,
+				1A29F4C9B424D1F124AF0F49 /* CGMOttaiTransmitter.swift in Sources */,
+				79EF39F19EB85758A5C9CDC9 /* OttaiAccountSensors.swift in Sources */,
+				4893F6BDE17A76746D3E68A9 /* OttaiBleAuth.swift in Sources */,
+				53D1D7E2D1E6643756081E4C /* OttaiCloudClient.swift in Sources */,
+				8E81B0A3A1B2016BDABDEF5D /* OttaiCloudUploader.swift in Sources */,
+				99BA75AB6839DA5F8D8E0AF1 /* OttaiConstants.swift in Sources */,
+				D8EA48B9EF098774CDEA6002 /* OttaiCrypto.swift in Sources */,
+				E76BC7702AC1EEBD8FBCDCB9 /* OttaiFormula.swift in Sources */,
+				480CAA5941C810D1408589A1 /* OttaiGlobalContract.swift in Sources */,
+				C5B3F5AA2FB3CF0088D19BEF /* OttaiLoginFlow.swift in Sources */,
+				41B8D7AAE634EACB632A4425 /* OttaiMethodDefaults.swift in Sources */,
+				B4DD880564EA65A6C3572ED3 /* OttaiNFCWake.swift in Sources */,
+				3413318F7DA06E625953A487 /* OttaiNetSecurity.swift in Sources */,
+				502FE0B6A61681603B966013 /* OttaiOutputFilter.swift in Sources */,
+				84D0A461F24AC786C6EC7755 /* OttaiParser.swift in Sources */,
+				560B9660EC10CC34A1E5A9A2 /* OttaiPhoneNumber.swift in Sources */,
+				69D9EE76FDE69CFCF279A8D3 /* OttaiRegionalTransport.swift in Sources */,
+				1A1B91DAC1CA8298B12CC2D5 /* OttaiRegistry.swift in Sources */,
+				C799B37D36DE5C0DEBDF9695 /* OttaiSecureHTTP.swift in Sources */,
+				2ECB1662FDF92B2EA3FE3229 /* OttaiSyaiClient.swift in Sources */,
+				AFBA013E15CEA39C8BE5A6FB /* OttaiV3BootstrapPolicy.swift in Sources */,
+				C6B95DA086F55AD908276F7B /* Shim.swift in Sources */,
+				BF64D134605493AA4FFCE5DC /* CBManagerState.swift in Sources */,
+				2AB2D8D3247EBE89712D5B0A /* CBPeripheralState.swift in Sources */,
+				93958806F7E2286EFA5E5385 /* ConstantsLog.swift in Sources */,
+				5C0B1C174543F2ACFF351B58 /* Data.swift in Sources */,
+				A21FB0D171ECA9B8A3D87A77 /* Int.swift in Sources */,
+				5D09FC6E44C82142291DD38D /* SavitzkyGolaySmoothableArray.swift in Sources */,
+				D295901342528CF549D8D54E /* Trace.swift in Sources */,
+				2941BC9AD2B0F7B6E3E03600 /* XdripError.swift in Sources */,
+
+				1488048B9BA42431787F6FCD /* HKUnit.swift in Sources */,
+				FE2FBF579B69D3737977906B /* LocalizedString.swift in Sources */,
+				45ED9767B548E31980333EA2 /* Locked.swift in Sources */,
+				C355A4FDE3449066A1EADF24 /* TimeInterval.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		39C0C97BCDB80847A4D582D1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = OttaiCGMKit;
+			target = B2AC795462A2B500BDDCE2DB /* OttaiCGMKit */;
+			targetProxy = C2E4B6D0D866B70047F0DBDF /* PBXContainerItemProxy */;
+		};
+		AF3D8888D8F8798E45805583 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = OttaiCGMKit;
+			target = B2AC795462A2B500BDDCE2DB /* OttaiCGMKit */;
+			targetProxy = 53A741B98335729550E85409 /* PBXContainerItemProxy */;
+		};
+		B1E1E831CE64EB8C31F417A8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = OttaiCGMKit;
+			target = B2AC795462A2B500BDDCE2DB /* OttaiCGMKit */;
+			targetProxy = 6E55CC85CB23C128217F9F18 /* PBXContainerItemProxy */;
+		};
+		CA146B558E7E7D155DCBD2BD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = OttaiCGMKitUI;
+			target = 82D8A2200897CBF40DC14898 /* OttaiCGMKitUI */;
+			targetProxy = F4832B2CA0EB315E56DA182E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		03D528F8FAB65291F3E866C3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.loopkit.OttaiCGMKitTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		0E104BA92B022BBBEE952DE9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.loopkit.OttaiCGMKitUI;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		25DCD51F9692D892C690F6B7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = NO;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OttaiCGMKitPlugin/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_DYLIB_INSTALL_NAME = "";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.loopkit.OttaiCGMKitPlugin;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				WRAPPER_EXTENSION = loopplugin;
+			};
+			name = Debug;
+		};
+		28F7A993C4E932AEF83ACEC5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				LOCALIZED_STRING_MACRO_NAMES = "NSLocalizedString CFCopyLocalizedString LocalizedString";
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		33E91D0C6A3445E6CEF1FFC8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.loopkit.OttaiCGMKitUI;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		68CDEC575277540DEAA1AC2D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.loopkit.OttaiCGMKitTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		ACD2DE9B4CEA98F954371ECD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				LOCALIZED_STRING_MACRO_NAMES = "NSLocalizedString CFCopyLocalizedString LocalizedString";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		BD83EF885DF5B9CB30A12720 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = NO;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OttaiCGMKitPlugin/Info.plist;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_DYLIB_INSTALL_NAME = "";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.loopkit.OttaiCGMKitPlugin;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+				WRAPPER_EXTENSION = loopplugin;
+			};
+			name = Release;
+		};
+		D95FDAA41B1C9FA868C9D479 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks @loader_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks @loader_path/Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 12.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.loopkit.OttaiCGMKit;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		FF7A79BF5E3F00B319A28BA4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks @loader_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks @loader_path/Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 12.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.loopkit.OttaiCGMKit;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1046821061D5BAA63385FE3C /* Build configuration list for PBXNativeTarget "OttaiCGMKitUI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0E104BA92B022BBBEE952DE9 /* Release */,
+				33E91D0C6A3445E6CEF1FFC8 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		179816F2044C818A434181C4 /* Build configuration list for PBXProject "OttaiCGMKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ACD2DE9B4CEA98F954371ECD /* Debug */,
+				28F7A993C4E932AEF83ACEC5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		421D8FC9BEC581F1CDA257D6 /* Build configuration list for PBXNativeTarget "OttaiCGMKitPlugin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BD83EF885DF5B9CB30A12720 /* Release */,
+				25DCD51F9692D892C690F6B7 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7BD5ACC0802086F8327290BE /* Build configuration list for PBXNativeTarget "OttaiCGMKitTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				03D528F8FAB65291F3E866C3 /* Release */,
+				68CDEC575277540DEAA1AC2D /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FE5F6D8E436A6DB109D6D73D /* Build configuration list for PBXNativeTarget "OttaiCGMKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FF7A79BF5E3F00B319A28BA4 /* Release */,
+				D95FDAA41B1C9FA868C9D479 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C70F19A5C50BC262448DF26F /* Project object */;
+}

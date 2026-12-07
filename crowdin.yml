@@ -1,0 +1,7 @@
+files:
+  - source: /OttaiCGMKit/Localizable.xcstrings
+    translation: /OttaiCGMKit/Localizable.xcstrings
+    multilingual: 1
+  - source: /OttaiCGMKitUI/Localizable.xcstrings
+    translation: /OttaiCGMKitUI/Localizable.xcstrings
+    multilingual: 1
