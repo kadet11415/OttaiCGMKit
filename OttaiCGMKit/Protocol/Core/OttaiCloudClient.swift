@@ -22,10 +22,10 @@ enum OttaiCloudClient {
 
     // The secret used to sign requests. The old endpoints and cgmAuth use MD5.
     private static let seed = "dy7234hbnrnfh7q89eru8ybfn899"
-    private static let watchAppName = "ottai-watch"
-    private static let watchPkg = "com.ottai.tag.watch"
-    private static let phoneAppName = "ottai"
-    private static let phonePkg = "com.ottai.tag"
+    private static let watchAppName = OttaiIdentity.watch.appName
+    private static let watchPkg = OttaiIdentity.watch.packageName
+    private static let phoneAppName = OttaiIdentity.chinaPhone.appName
+    private static let phonePkg = OttaiIdentity.chinaPhone.packageName
     private static let timeoutMs = 30_000
     private static let temporaryUnbindDelayMs: UInt32 = 2_000
 
@@ -228,8 +228,8 @@ enum OttaiCloudClient {
         let offsetSec = TimeZone.current.secondsFromGMT()
         var h: [String: String] = [
             "appName": identity.appName,
-            "versionName": "1.1.0",
-            "versionCode": "244301",
+            "versionName": OttaiIdentity.watch.versionName,
+            "versionCode": OttaiIdentity.watch.versionCode,
             "packageName": identity.packageName,
             "ua": "Android_Watch_Ottai_Arc",
             "timezone": String(offsetSec),
@@ -259,7 +259,7 @@ enum OttaiCloudClient {
             "deviceId": identity.deviceId(deviceId),
             "applicationType": "ottai_main",
             "appName": identity.appName,
-            "versionCode": "263121",
+            "versionCode": OttaiIdentity.chinaPhone.versionCode,
             "country": "CN",
             "language": "zh",
             "timezone": "28800",
@@ -268,7 +268,7 @@ enum OttaiCloudClient {
             "unit": "mmol_L",
             "timeZoneName": "Asia/Shanghai",
             "deviceModel": "SM-A205FN",
-            "versionName": "1.55.0",
+            "versionName": OttaiIdentity.chinaPhone.versionName,
             "X-Forwarded-For": OttaiConstants.cnForwardIp,
             "X-Real-IP": OttaiConstants.cnForwardIp,
             "CF-Connecting-IP": OttaiConstants.cnForwardIp,

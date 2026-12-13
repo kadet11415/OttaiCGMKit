@@ -20,10 +20,10 @@ enum OttaiSyaiClient {
     private static let uploadPath = "/cgm/security/data/collect/collect/glucose/v2"
     private static let signKey = "dy7234hbnrnfh7q89eru8ybfn899"
     private static let loginAesKey = "miH5ngQ7z4NZU3JgZFq87Gg6v1Y7YJm9"
-    private static let fallbackAppName = "Syai Tag"
-    private static let packageName = "com.syai.tag"
-    private static let versionName = "1.35.0"
-    private static let versionCode = "263931"
+    private static let fallbackAppName = OttaiIdentity.syaiApp.appName
+    private static let packageName = OttaiIdentity.syaiApp.packageName
+    private static let versionName = OttaiIdentity.syaiApp.versionName
+    private static let versionCode = OttaiIdentity.syaiApp.versionCode
     private static let productModel = "X1"
     private static let timeout: TimeInterval = 30
     private static let loginElsewhere = "AuthFailed_LoginElsewhere"

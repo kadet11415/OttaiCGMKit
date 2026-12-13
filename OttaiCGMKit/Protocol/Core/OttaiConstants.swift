@@ -234,3 +234,32 @@ enum OttaiConstants {
     }
 
 }
+
+
+// MARK: - Region / identity formalization
+
+/// Single source of truth for the identity strings (appName, packageName,
+/// versionName, versionCode) that go on the wire for each Ottai / Syai region
+/// and session profile. Values are byte-identical to the vendor apps' traffic;
+/// this formalization only centralizes where they live (the SyaiRegion pattern).
+enum OttaiIdentity {
+    struct Wire {
+        let appName: String
+        let packageName: String
+        let versionName: String
+        let versionCode: String
+    }
+
+    /// Syai Tag app identity (api.syai.com), as used by OttaiSyaiClient.
+    static let syaiApp = Wire(appName: "Syai Tag", packageName: "com.syai.tag", versionName: "1.35.0", versionCode: "263931")
+    /// Ottai China phone app (api.ottai.com, phone + SMS login).
+    static let chinaPhone = Wire(appName: "ottai", packageName: "com.ottai.tag", versionName: "1.55.0", versionCode: "263121")
+    /// Watch identity used by the WATCH session-profile headers.
+    static let watch = Wire(appName: "ottai-watch", packageName: "com.ottai.tag.watch", versionName: "1.1.0", versionCode: "244301")
+    /// Current Global phone session (ottai / com.ottai.seas).
+    static let globalPhone = Wire(appName: "ottai", packageName: "com.ottai.seas", versionName: "1.1.0", versionCode: "244301")
+    /// Legacy Global phone session (ottai-seas / com.ottai.seas).
+    static let globalPhoneLegacy = Wire(appName: "ottai-seas", packageName: "com.ottai.seas", versionName: "1.38.0", versionCode: "261721")
+    /// CN secure-transport route override (versionName/versionCode on the CN route).
+    static let cnSecureTransport = Wire(appName: "ottai", packageName: "com.ottai.tag", versionName: "1.63.0", versionCode: "264122")
+}

@@ -49,7 +49,7 @@ enum OttaiGlobalContract {
         // GLOBAL_PHONE route. The secure transport supplies its versionCode and webDeviceId.
         var result: [String: String] = [
             "appName": appName, "packageName": packageName, "deviceId": deviceID,
-            "versionName": "1.1.0", "versionCode": "244301", "ua": "Android_Watch_Ottai_Arc",
+            "versionName": OttaiIdentity.globalPhone.versionName, "versionCode": OttaiIdentity.globalPhone.versionCode, "ua": "Android_Watch_Ottai_Arc",
             "timestamp": String(timestamp), "traceId": UUID().uuidString.lowercased(),
             "country": "zh_CN", "language": Locale.current.languageCode ?? "en",
             "timezone": String(TimeZone.current.secondsFromGMT()),
@@ -63,7 +63,7 @@ enum OttaiGlobalContract {
     static func legacyHeaders(deviceID: String, timestamp: Int64, accessToken: String, deviceModel: String) -> [String: String] {
         var result: [String: String] = [
             "appName": legacyAppName, "packageName": packageName, "deviceId": deviceID,
-            "versionName": "1.38.0", "versionCode": "261721", "ua": "Android",
+            "versionName": OttaiIdentity.globalPhoneLegacy.versionName, "versionCode": OttaiIdentity.globalPhoneLegacy.versionCode, "ua": "Android",
             "timestamp": String(timestamp), "traceId": UUID().uuidString.lowercased(),
             "country": "GB", "region": "GB", "language": "en", "unit": "mmol_L",
             "applicationType": "ottai_seas", "deviceModel": deviceModel,

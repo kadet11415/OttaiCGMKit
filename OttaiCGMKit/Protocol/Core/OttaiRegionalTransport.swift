@@ -70,8 +70,8 @@ enum OttaiRegionalTransport {
         var common = headers
         // Compatibility threshold from the official secure client: route and version change together.
         if route.cn {
-            common["versionName"] = "1.63.0"
-            common["versionCode"] = "264122"
+            common["versionName"] = OttaiIdentity.cnSecureTransport.versionName
+            common["versionCode"] = OttaiIdentity.cnSecureTransport.versionCode
         } else {
             common["versionCode"] = "10000000"
             common["webDeviceId"] = owner
