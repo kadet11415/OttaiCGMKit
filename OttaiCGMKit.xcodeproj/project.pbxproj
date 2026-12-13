@@ -13,6 +13,7 @@
 		1488048B9BA42431787F6FCD /* HKUnit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ABA858D74147A111716EFAF /* HKUnit.swift */; };
 		154F425CCA7CBB9E9CD6B2FC /* OttaiCGMKit.h in Headers */ = {isa = PBXBuildFile; fileRef = BF9336586D6A2B0FC12AC17F /* OttaiCGMKit.h */; };
 		1A1B91DAC1CA8298B12CC2D5 /* OttaiRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA710F97CEFD199DE6337AF1 /* OttaiRegistry.swift */; };
+		DF6EB2425A26186338EB3E88 /* OttaiPlausibilityGuardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C902663282DAC09C5240A34 /* OttaiPlausibilityGuardTests.swift */; };
 		9085E9633F10B85AFD1DB016 /* OttaiPlausibilityGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66366B244CBDDC69A4589971 /* OttaiPlausibilityGuard.swift */; };
 		1A29F4C9B424D1F124AF0F49 /* CGMOttaiTransmitter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01F4D3AEB2519690805E9079 /* CGMOttaiTransmitter.swift */; };
 		1CEC1368C5D514567A59A203 /* LoopKitUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4B1CB5C524941C35E77E8E70 /* LoopKitUI.framework */; };
@@ -186,6 +187,7 @@
 		B603D812FDA0909F9C3697F9 /* OttaiParser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiParser.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiParser.swift; sourceTree = "<group>"; };
 		B83CF6271A5535F88249FC11 /* SavitzkyGolaySmoothableArray.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SavitzkyGolaySmoothableArray.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Support/SavitzkyGolaySmoothableArray.swift; sourceTree = "<group>"; };
 		BA710F97CEFD199DE6337AF1 /* OttaiRegistry.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiRegistry.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiRegistry.swift; sourceTree = "<group>"; };
+		2C902663282DAC09C5240A34 /* OttaiPlausibilityGuardTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiPlausibilityGuardTests.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitTests/OttaiPlausibilityGuardTests.swift; sourceTree = "<group>"; };
 		66366B244CBDDC69A4589971 /* OttaiPlausibilityGuard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiPlausibilityGuard.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiPlausibilityGuard.swift; sourceTree = "<group>"; };
 		BE9277EBABE579B27FA244BD /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		BF9336586D6A2B0FC12AC17F /* OttaiCGMKit.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = OttaiCGMKit.h; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/OttaiCGMKit.h; sourceTree = "<group>"; };
@@ -253,6 +255,7 @@
 		0022117EB03B90F1F90725B9 /* OttaiCGMKitTests */ = {
 			isa = PBXGroup;
 			children = (
+				2C902663282DAC09C5240A34 /* OttaiPlausibilityGuardTests.swift */,
 			);
 			name = OttaiCGMKitTests;
 			sourceTree = "<group>";
@@ -610,6 +613,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DF6EB2425A26186338EB3E88 /* OttaiPlausibilityGuardTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
