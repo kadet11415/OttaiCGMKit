@@ -271,6 +271,8 @@ final class CGMOttaiTransmitter: BluetoothTransmitter, CGMTransmitter {
     private var lastEvaluatedDataNo = -1
     private var lastEvaluatedSampleMs: Int64 = 0
     private var consecutiveContinuityRejects = 0
+    // SyaiKit pattern: client-side plausibility engine over the decoded stream.
+    private var plausibilityGuard = OttaiPlausibilityGuard()
 
     // xDrip only: the last sensor session start reported to xDrip (see reportSensorSessionIfNeeded)
     private var lastReportedSensorStartMs: Int64 = 0
@@ -1739,6 +1741,17 @@ final class CGMOttaiTransmitter: BluetoothTransmitter, CGMTransmitter {
             }
             if materials.method.isEmpty {
                 trace("no method — skipping emit dataNo=%{public}d", log: log, category: ConstantsLog.categoryCGMOttai, type: .error, r.record.dataNo)
+                continue
+            }
+            // Plausibility guard (ported from SyaiKit): fed every valid sample,
+            // live or backfilled. `attention` suppresses forwarding to Loop while
+            // the implausible streak holds; events are traced for the console.
+            if let event = plausibilityGuard.record(sequence: UInt16(truncatingIfNeeded: r.record.dataNo),
+                                                    current: Double(r.record.rawCurrent),
+                                                    glucoseMmolL: r.adjustGlucose) {
+                trace("plausibility guard event reason=%{public}@ level=%{public}@ dataNo=%{public}d", log: log, category: ConstantsLog.categoryCGMOttai, type: event.level == .broken ? .error : .info, event.reason.rawValue, "\(event.level)", r.record.dataNo)
+            }
+            if plausibilityGuard.attentionActive {
                 continue
             }
             if let e = emitReading(r, live: live, receivedAtMs: receivedAtMs, batch: plausible, batchIndex: index) {
