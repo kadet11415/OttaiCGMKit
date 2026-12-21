@@ -156,11 +156,16 @@ enum OttaiRegistry {
 
     // MARK: - session accessors
 
-    static func loadAccessToken() -> String { OttaiSecrets.load(K.accessToken) }
-    static func saveAccessToken(_ v: String?) { OttaiSecrets.save(K.accessToken, v) }
+    // WS-3 (P14 = dual write): the five secret/PII accessors below route
+    // through OttaiSecrets — every write lands in BOTH UserDefaults (rollback
+    // mirror) and the Keychain (protected copy); reads stay UserDefaults-first,
+    // so runtime behaviour is identical to the pre-WS-3 plain accessors.
 
-    static func loadRefreshToken() -> String { OttaiSecrets.load(K.refreshToken) }
-    static func saveRefreshToken(_ v: String?) { OttaiSecrets.save(K.refreshToken, v) }
+    static func loadAccessToken() -> String { OttaiSecrets.load(udKey: K.accessToken) }
+    static func saveAccessToken(_ v: String?) { OttaiSecrets.save(udKey: K.accessToken, value: v) }
+
+    static func loadRefreshToken() -> String { OttaiSecrets.load(udKey: K.refreshToken) }
+    static func saveRefreshToken(_ v: String?) { OttaiSecrets.save(udKey: K.refreshToken, value: v) }
 
     /// "Syai Tag:i:n:<uuid>", the shape the Syai Tag iOS app uses (version 3 UUID, as in SyaiKit).
     static func loadOrCreateSyaiInstallDeviceId() -> String {
@@ -175,16 +180,16 @@ enum OttaiRegistry {
         return id
     }
 
-    static func loadGlucoseSecretKey() -> String { OttaiSecrets.load(K.glucoseSecret) }
-    static func saveGlucoseSecretKey(_ v: String?) { OttaiSecrets.save(K.glucoseSecret, v) }
+    static func loadGlucoseSecretKey() -> String { OttaiSecrets.load(udKey: K.glucoseSecret) }
+    static func saveGlucoseSecretKey(_ v: String?) { OttaiSecrets.save(udKey: K.glucoseSecret, value: v) }
 
-    static func loadUserId() -> String { d.string(forKey: K.userId) ?? "" }
-    static func saveUserId(_ v: String?) { setOrRemove(K.userId, v) }
+    static func loadUserId() -> String { OttaiSecrets.load(udKey: K.userId) }
+    static func saveUserId(_ v: String?) { OttaiSecrets.save(udKey: K.userId, value: v) }
 
-    static func loadAccountLogin() -> String { d.string(forKey: K.accountLogin) ?? "" }
+    static func loadAccountLogin() -> String { OttaiSecrets.load(udKey: K.accountLogin) }
     static func saveAccountLogin(_ v: String?) {
         accountLock.lock(); defer { accountLock.unlock() }
-        setOrRemove(K.accountLogin, v)
+        OttaiSecrets.save(udKey: K.accountLogin, value: v)
     }
 
     static func loadApiBase() -> String {
@@ -222,10 +227,11 @@ enum OttaiRegistry {
 
     static func clearAccountSession(in defaults: UserDefaults = .standard) {
         accountLock.lock(); defer { accountLock.unlock() }
-        OttaiSecrets.save(K.accessToken, nil)
-        OttaiSecrets.save(K.refreshToken, nil)
-        OttaiSecrets.save(K.glucoseSecret, nil)
-        for key in [K.userId, K.sessionProfile] { defaults.removeObject(forKey: key) }
+        for key in [K.accessToken, K.refreshToken, K.glucoseSecret, K.userId, K.sessionProfile] { defaults.removeObject(forKey: key) }
+        // WS-3 (P14 dual write): keep the Keychain mirror in sync with the
+        // UserDefaults removal. accountLogin is intentionally NOT cleared here —
+        // same retention as before WS-3.
+        OttaiSecrets.deleteKeychain(accounts: [K.accessToken, K.refreshToken, K.glucoseSecret, K.userId])
         defaults.set(UUID().uuidString, forKey: K.sessionGeneration)
     }
 
@@ -248,9 +254,10 @@ enum OttaiRegistry {
         accountLock.lock(); defer { accountLock.unlock() }
         guard expected.apiBase == OttaiConstants.apiBaseSyai, !expected.userId.isEmpty,
               accountContext() == expected, !accessToken.isEmpty else { return false }
-        OttaiSecrets.save(K.accessToken, accessToken)
-        if let refreshToken, !refreshToken.isEmpty { OttaiSecrets.save(K.refreshToken, refreshToken) }
-        if let glucoseSecretKey, !glucoseSecretKey.isEmpty { OttaiSecrets.save(K.glucoseSecret, glucoseSecretKey) }
+        // WS-3: route through the accessors so the Keychain mirror stays in sync.
+        saveAccessToken(accessToken)
+        if let refreshToken, !refreshToken.isEmpty { saveRefreshToken(refreshToken) }
+        if let glucoseSecretKey, !glucoseSecretKey.isEmpty { saveGlucoseSecretKey(glucoseSecretKey) }
         return true
     }
 
@@ -273,12 +280,12 @@ enum OttaiRegistry {
             userId: defaults.string(forKey: K.userId) ?? "", login: defaults.string(forKey: K.accountLogin) ?? "",
             generation: defaults.string(forKey: K.sessionGeneration) ?? "")
         guard requested == current, current.apiBase == OttaiConstants.apiBaseGlobal, login.ok, !login.userId.isEmpty else { return false }
-        OttaiSecrets.save(K.refreshToken, nil)
-        OttaiSecrets.save(K.glucoseSecret, login.glucoseSecretKey)
+        OttaiSecrets.save(udKey: K.refreshToken, value: nil)
+        OttaiSecrets.save(udKey: K.glucoseSecret, value: login.glucoseSecretKey)
         defaults.set(login.userId, forKey: K.userId)
         defaults.set(SessionProfile.globalPhone.rawValue, forKey: K.sessionProfile)
         defaults.set(email, forKey: K.accountLogin)
-        OttaiSecrets.save(K.accessToken, login.accessToken)
+        OttaiSecrets.save(udKey: K.accessToken, value: login.accessToken)
         defaults.set(UUID().uuidString, forKey: K.sessionGeneration)
         return true
     }
@@ -800,75 +807,5 @@ enum OttaiRegistry {
 
     private static func writeRecords(_ key: String, _ records: [SensorRecord]) {
         d.set(records.map { "\($0.sensorId)|\($0.address)|\($0.displayName)" }, forKey: key)
-    }
-}
-
-// MARK: - Keychain-backed secret storage
-
-/// Minimal generic-password Keychain wrapper. The three account secrets (access
-/// token, refresh token, glucose secret) live here instead of UserDefaults —
-/// the SyaiKit pattern. The Loop plugin runs in-process with the app, so the
-/// default keychain needs no access group.
-enum OttaiKeychain {
-    static let service = "org.loopkit.OttaiCGMKit"
-
-    static func save(_ account: String, _ value: String) {
-        delete(account)
-        guard let data = value.data(using: .utf8) else { return }
-        let query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service,
-            kSecAttrAccount as String: account,
-            kSecValueData as String: data,
-            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock,
-        ]
-        SecItemAdd(query as CFDictionary, nil)
-    }
-
-    static func load(_ account: String) -> String? {
-        let query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service,
-            kSecAttrAccount as String: account,
-            kSecReturnData as String: kCFBooleanTrue!,
-            kSecMatchLimit as String: kSecMatchLimitOne,
-        ]
-        var result: AnyObject?
-        guard SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess,
-              let data = result as? Data else { return nil }
-        return String(data: data, encoding: .utf8)
-    }
-
-    static func delete(_ account: String) {
-        let query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service,
-            kSecAttrAccount as String: account,
-        ]
-        SecItemDelete(query as CFDictionary)
-    }
-}
-
-/// Secret bridge: the Keychain is the store of record. Legacy builds kept the
-/// secrets in UserDefaults; the first load migrates them over and purges the
-/// plaintext copies. Non-secret prefs stay in UserDefaults.
-enum OttaiSecrets {
-    static func save(_ name: String, _ value: String?) {
-        if let value = value, !value.isEmpty {
-            OttaiKeychain.save(name, value)
-        } else {
-            OttaiKeychain.delete(name)
-        }
-        UserDefaults.standard.removeObject(forKey: name)
-    }
-
-    static func load(_ name: String) -> String {
-        if let value = OttaiKeychain.load(name), !value.isEmpty { return value }
-        if let legacy = UserDefaults.standard.string(forKey: name), !legacy.isEmpty {
-            OttaiKeychain.save(name, legacy)
-            UserDefaults.standard.removeObject(forKey: name)
-            return legacy
-        }
-        return ""
     }
 }
