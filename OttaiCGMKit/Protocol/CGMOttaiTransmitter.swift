@@ -50,7 +50,7 @@ final class CGMOttaiTransmitter: BluetoothTransmitter, CGMTransmitter {
 
     let log = OSLog(subsystem: ConstantsLog.subSystem, category: ConstantsLog.categoryCGMOttai)
 
-    static let mgdlPerMmoll: Double = 18.0
+    static let mgdlPerMmoll: Double = 18.01559
     static let recordIntervalMs: Int64 = 60_000
     static let maxLivePollIntervalMs: Int64 = 60_000
     static let historyRequestChunkRecords = 270
