@@ -226,6 +226,67 @@ enum OttaiConstants {
         explicitlyRequested && commandNeedsActivation(commandStatus)
     }
 
+    // MARK: - Ended-sensor recovery & activation ad probing (JugglucoNG parity)
+
+    /// An ended sensor (cmd==4) can be re-armed while still inside its managed
+    /// lifetime: now >= activeTime and now < activeTime + EXTENDED_LIFETIME.
+    /// Ported from JugglucoNG OttaiConstants.shouldAttemptEndedSensorRecovery.
+    static func shouldAttemptEndedSensorRecovery(commandStatus: Int, activeTimeMs: Int64, nowMs: Int64) -> Bool {
+        commandStatus == 4 &&
+            activeTimeMs > 0 &&
+            nowMs >= activeTimeMs &&
+            nowMs < activeTimeMs + extendedLifetimeMs
+    }
+
+    /// Rescan only while the command state is still unknown. Ported from
+    /// JugglucoNG OttaiConstants.shouldRescanPendingSetupActivation.
+    static func shouldRescanPendingSetupActivation(commandStatus: Int, explicitlyRequested: Bool) -> Bool {
+        commandStatus < 0 && explicitlyRequested
+    }
+
+    /// How long a freshly armed candidate scan insists on the sensor's own address before
+    /// the name-only fallback is allowed to admit anything else. The fallback exists for
+    /// the address-changed case, but the scanner stops on the first hit, so every stranger
+    /// it admits costs a whole connect/discover/auth cycle and another scan restart before
+    /// the real sensor can be seen. Ported from JugglucoNG ACTIVATION_EXACT_ONLY_WINDOW_MS.
+    static let activationExactOnlyWindowMs: Int64 = 15_000
+
+    static func isActivationExactOnlyWindowOpen(discoveryStartedAtMs: Int64, nowMs: Int64) -> Bool {
+        discoveryStartedAtMs > 0 && nowMs - discoveryStartedAtMs < activationExactOnlyWindowMs
+    }
+
+    /// Which advertisements the activation recovery scan may connect to. A Chinese sensor
+    /// can resume advertising under a different BLE address after NFC wake; only admit that
+    /// address while an activation recovery scan is already armed. allowNameMatch governs
+    /// the name-only fallback (any name containing "ottai") — callers must disable it once
+    /// the sensor's own address is known stable (already activated), or the transport
+    /// retargets at every neighbouring Ottai in turn, each failing the auth-signature check.
+    /// Ported from JugglucoNG OttaiConstants.shouldProbeActivationAdvertisement.
+    static func shouldProbeActivationAdvertisement(
+        discoveryPending: Bool,
+        scannedAddress: String?,
+        expectedAddress: String?,
+        advertisedName: String?,
+        rejectedAddresses: Set<String> = [],
+        allowNameMatch: Bool = true,
+        exactOnlyWindowOpen: Bool = false
+    ) -> Bool {
+        if !discoveryPending { return false }
+        guard let scanned = normalizeBleAddress(scannedAddress, allowPlain: false) else { return false }
+        for rejected in rejectedAddresses {
+            if let r = normalizeBleAddress(rejected, allowPlain: false),
+               r.caseInsensitiveCompare(scanned) == .orderedSame {
+                return false
+            }
+        }
+        if let expected = normalizeBleAddress(expectedAddress, allowPlain: false),
+           expected.caseInsensitiveCompare(scanned) == .orderedSame {
+            return true
+        }
+        if !allowNameMatch || exactOnlyWindowOpen { return false }
+        return advertisedName?.trimmingCharacters(in: .whitespaces).lowercased().contains("ottai") == true
+    }
+
     // MARK: - Warmup
 
     static let defaultReadingIntervalMinutes = 1
