@@ -21,6 +21,11 @@ extension CGMOttaiTransmitter {
     /// the user switched the connection off and on by hand.
     func resetConnectionState() {
         interruptLifetimeOperation()
+        // WS-4: a new connection is a new plausibility session (donor resets the guard
+        // on pairing / bound-sensor / session start).
+        plausibilityGuardLock.lock()
+        plausibilityGuard = OttaiPlausibilityGuard()
+        plausibilityGuardLock.unlock()
         lifetimeReadOwner = nil
         lifetimeReadsBlocked = false
         commandReadOutstanding = false

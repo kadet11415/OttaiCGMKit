@@ -272,7 +272,11 @@ final class CGMOttaiTransmitter: BluetoothTransmitter, CGMTransmitter {
     var lastEvaluatedSampleMs: Int64 = 0
     var consecutiveContinuityRejects = 0
     // SyaiKit pattern: client-side plausibility engine over the decoded stream.
+    // WS-4: fed with every decoded sample in emitReading. Observability only: it
+    // never gates readings. The lock guards the mutating struct — emitReading can
+    // run on BLE/work queues.
     var plausibilityGuard = OttaiPlausibilityGuard()
+    var plausibilityGuardLock = NSLock()
 
     // xDrip only: the last sensor session start reported to xDrip (see reportSensorSessionIfNeeded)
     var lastReportedSensorStartMs: Int64 = 0

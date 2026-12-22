@@ -82,17 +82,8 @@ extension CGMOttaiTransmitter {
                 trace("no method — skipping emit dataNo=%{public}d", log: log, category: ConstantsLog.categoryCGMOttai, type: .error, r.record.dataNo)
                 continue
             }
-            // Plausibility guard (ported from SyaiKit): fed every valid sample,
-            // live or backfilled. `attention` suppresses forwarding to Loop while
-            // the implausible streak holds; events are traced for the console.
-            if let event = plausibilityGuard.record(sequence: UInt16(truncatingIfNeeded: r.record.dataNo),
-                                                    current: Double(r.record.rawCurrent),
-                                                    glucoseMmolL: r.adjustGlucose) {
-                trace("plausibility guard event reason=%{public}@ level=%{public}@ dataNo=%{public}d", log: log, category: ConstantsLog.categoryCGMOttai, type: event.level == .broken ? .error : .info, event.reason.rawValue, "\(event.level)", r.record.dataNo)
-            }
-            if plausibilityGuard.attentionActive {
-                continue
-            }
+            // WS-4: the plausibility guard is fed inside emitReading (every decoded
+            // sample, including hard-rejected ones) and never gates forwarding.
             if let e = emitReading(r, live: live, receivedAtMs: receivedAtMs, batch: plausible, batchIndex: index) {
                 emitted.append(e)
             }
@@ -200,6 +191,7 @@ extension CGMOttaiTransmitter {
     func emitReading(_ r: OttaiReading, live: Bool, receivedAtMs: Int64, batch: [OttaiReading], batchIndex: Int) -> (dataNo: Int, glucose: GlucoseData)? {
         let mmol = Float(r.adjustGlucose)
         let mgdl = Double(mmol) * Self.mgdlPerMmoll
+        notePlausibilitySample(r, mmol: mmol)
         if let reason = OttaiOutputFilter.hardRejectReason(record: r.record, mmol: mmol) {
             return rejectReading(r, mmol: mmol, live: live, reason: "hard-\(reason)")
         }
@@ -259,6 +251,33 @@ extension CGMOttaiTransmitter {
         // xDrip only: the same reading also goes to the Syai cloud (if turned on)
         cloudUploader.enqueue(reading: r, mmol: Double(mmol), sampleMs: sampleMs, receivedAtMs: receivedAtMs, live: live)
         return (r.record.dataNo, GlucoseData(timeStamp: Date(timeIntervalSince1970: Double(sampleMs) / 1000.0), glucoseLevelRaw: mgdl))
+    }
+
+    /// WS-4: feeds the vendored 1:1 donor plausibility guard (OttaiPlausibilityGuard)
+    /// with every decoded sample: unclamped mmol, raw current, dataNo as sequence.
+    /// Same input set as the donor's ingest guard. Events are observability only
+    /// (developer trace) — they never gate readings. The donor marks the sensor
+    /// failed on `.broken`; that behavior is intentionally NOT adopted here.
+    func notePlausibilitySample(_ r: OttaiReading, mmol: Float) {
+        plausibilityGuardLock.lock()
+        let event = plausibilityGuard.record(
+            sequence: UInt16(truncatingIfNeeded: r.record.dataNo),
+            current: Double(r.record.rawCurrent),
+            glucoseMmolL: Double(mmol))
+        plausibilityGuardLock.unlock()
+        guard let event else { return }
+        if event.level == .broken {
+            trace("plausibility BROKEN: %{public}@ — dataNo=%{public}d mmol=%{public}0.2f current=%{public}d", log: log, category: ConstantsLog.categoryCGMOttai, type: .error, event.reason.rawValue, r.record.dataNo, Double(mmol), r.record.rawCurrent)
+        } else {
+            trace("plausibility attention: %{public}@ — dataNo=%{public}d mmol=%{public}0.2f current=%{public}d", log: log, category: ConstantsLog.categoryCGMOttai, type: .default, event.reason.rawValue, r.record.dataNo, Double(mmol), r.record.rawCurrent)
+        }
+    }
+
+    /// WS-4: guard state exposed for diagnostics/UI. Never gates readings.
+    var plausibilityAttentionActive: Bool {
+        plausibilityGuardLock.lock()
+        defer { plausibilityGuardLock.unlock() }
+        return plausibilityGuard.attentionActive
     }
 
     func rejectReading(_ r: OttaiReading, mmol: Float, live: Bool, reason: String) -> (dataNo: Int, glucose: GlucoseData)? {
