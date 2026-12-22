@@ -45,10 +45,13 @@ enum OttaiConstants {
 
     // MARK: - Cloud
 
-    static let apiBase = "https://api.ottai.com"          // China app (phone + SMS account)
+    static let apiBase = "https://api.ottai.com"          // Ottai China app (phone + SMS account)
     static let apiBaseGlobal = "https://seas.ottai.com"   // Ottai global app (user name + password)
-    static let apiBaseSyai = "https://api.syai.com"       // Syai global app
-    static let apiBaseSyaiLegacy = "https://ru.syai.com"
+    // Syai family tenants. RU/CN host + wire identity ported from SyaiKit
+    // (MIT, Nightscout Foundation, SyaiRegion.swift); the model lives in OttaiRegion.
+    static let apiBaseSyai = "https://api.syai.com"       // Syai global tenant
+    static let apiBaseSyaiRussia = "https://ru.syai.com"  // Syai Russia tenant
+    static let apiBaseSyaiChina = "https://api.aliyun.syai.com" // Syai China tenant
     static let webBaseOttai = "https://www.ottai.com/api/cgm/web"
     static let webBaseSyai = "https://www.syai.com/api/cgm/web"
     static let prefix = "/cgm/app/server"
@@ -250,8 +253,6 @@ enum OttaiIdentity {
         let versionCode: String
     }
 
-    /// Syai Tag app identity (api.syai.com), as used by OttaiSyaiClient.
-    static let syaiApp = Wire(appName: "Syai Tag", packageName: "com.syai.tag", versionName: "1.35.0", versionCode: "263931")
     /// Ottai China phone app (api.ottai.com, phone + SMS login).
     static let chinaPhone = Wire(appName: "ottai", packageName: "com.ottai.tag", versionName: "1.55.0", versionCode: "263121")
     /// Watch identity used by the WATCH session-profile headers.

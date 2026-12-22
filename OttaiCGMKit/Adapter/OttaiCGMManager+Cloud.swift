@@ -12,43 +12,10 @@
 import Foundation
 import LoopKit
 
-/// The cloud region for an Ottai / Syai account: which server, and which sign-in flow.
-/// Mirrors the rexdrip `OttaiRegion` mapping (china -> phone+SMS, global/syai -> email+password).
-public enum OttaiCloudRegion: String, CaseIterable, Identifiable {
-    case china = "China"
-    case global = "Global"
-    case syai = "Syai"
-
-    public var id: String { rawValue }
-
-    var apiBase: String {
-        switch self {
-        case .china: return OttaiConstants.apiBase
-        case .global: return OttaiConstants.apiBaseGlobal
-        case .syai: return OttaiConstants.apiBaseSyai
-        }
-    }
-
-    var webBase: String? {
-        switch self {
-        case .china: return nil
-        case .global: return OttaiConstants.webBaseOttai
-        case .syai: return OttaiConstants.webBaseSyai
-        }
-    }
-
-    /// China signs in with phone + SMS code; Global and Syai use email + password.
-    public var usesSms: Bool { self == .china }
-
-    static func from(apiBase: String) -> OttaiCloudRegion {
-        OttaiCloudRegion.allCases.first { $0.apiBase == apiBase } ?? .syai
-    }
-
-    /// The region of the currently persisted cloud session.
-    public static var current: OttaiCloudRegion {
-        from(apiBase: OttaiRegistry.loadApiBase())
-    }
-}
+/// The cloud region for an Ottai / Syai account lives in `OttaiRegion`
+/// (Protocol/Core): family (Ottai / Syai) + server region (china/global for
+/// Ottai; global/russia/china for Syai), with the Syai per-tenant wire
+/// identity. The control API below takes `OttaiRegion` directly.
 
 /// A sensor visible to the signed-in cloud account (read-only view of OttaiAccountSensor).
 public struct OttaiCloudSensor: Equatable, Identifiable {
@@ -117,9 +84,9 @@ extension OttaiCGMManager {
 
     /// Select the cloud region. Tokens are region-specific, so this clears the
     /// current account session; saved sensor materials stay keyed by sensor ID.
-    public func setRegion(_ region: OttaiCloudRegion) {
+    public func setRegion(_ region: OttaiRegion) {
         cloudQueue.async {
-            if OttaiCloudRegion.from(apiBase: OttaiRegistry.loadApiBase()) != region {
+            if OttaiRegion.from(apiBase: OttaiRegistry.loadApiBase()) != region {
                 OttaiRegistry.clearAccountSession()
                 OttaiRegistry.saveApiBase(region.apiBase)
             }
@@ -130,7 +97,7 @@ extension OttaiCGMManager {
     // MARK: - Sign-in
 
     /// Email + password sign-in (Global and Syai regions).
-    public func signIn(email: String, password: String, region: OttaiCloudRegion,
+    public func signIn(email: String, password: String, region: OttaiRegion,
                        completion: @escaping (Result<Void, Error>) -> Void) {
         cloudQueue.async {
             // The Global native contract requires the persisted api base to match

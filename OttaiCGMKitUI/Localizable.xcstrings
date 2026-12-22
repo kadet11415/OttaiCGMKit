@@ -287,6 +287,9 @@
         }
       }
     },
+    "%@ server region" : {
+
+    },
     "%1$@ can read OttaiCGMKit CGM data, but you must still use the Dexcom OttaiCGMKit App for pairing, calibration, and other sensor management." : {
       "comment" : "Descriptive text on OttaiCGMKitStartupView (1: appName)",
       "localizations" : {
@@ -913,7 +916,7 @@
     "Cloud account" : {
 
     },
-    "Cloud region" : {
+    "Cloud family" : {
 
     },
     "Code sent to %@" : {
@@ -1963,6 +1966,9 @@
       }
     },
     "Email" : {
+
+    },
+    "Family" : {
 
     },
     "Glucose" : {
@@ -3351,6 +3357,9 @@
       "comment" : "Ottai settings title"
     },
     "Ottai / Syai CGM" : {
+
+    },
+    "Ottai accounts: China (phone + SMS) or Global (email + password)." : {
 
     },
     "Password" : {
@@ -5452,6 +5461,9 @@
 
     },
     "Start date" : {
+
+    },
+    "Syai accounts: Global, Russia or China (email + password)." : {
 
     },
     "Time" : {

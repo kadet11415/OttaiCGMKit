@@ -282,7 +282,8 @@ enum OttaiCloudClient {
     private static func now() -> Int64 { Int64(Date().timeIntervalSince1970 * 1000) }
     private static func base() -> String { OttaiRegistry.loadApiBase() }
     /// The Syai server goes through OttaiSyaiClient (encrypted, as the Syai Tag app).
-    private static var isSyai: Bool { base() == OttaiConstants.apiBaseSyai }
+    /// The Syai family (any tenant) goes through OttaiSyaiClient (encrypted, as the Syai Tag app).
+    private static var isSyai: Bool { OttaiRegion.isSyaiFamily(base()) }
 
     /// Syai needs a Syai Tag session (with a refresh token); an older login does not count.
     static var isSignedIn: Bool {
@@ -509,11 +510,9 @@ enum OttaiCloudClient {
     static func materialBindDeviceVersion(apiBase: String, selectedDeviceVersion: String?, failureCode: String?) -> String? {
         if let sel = selectedDeviceVersion?.trimmingCharacters(in: .whitespaces), !sel.isEmpty { return sel }
         if !(failureCode?.caseInsensitiveEquals(bizOutOfProduceTime) ?? false) { return nil }
-        switch apiBase {
-        case OttaiConstants.apiBaseSyai: return syaiMaterialBindDeviceVersion
-        case OttaiConstants.apiBaseGlobal: return globalMaterialBindDeviceVersion
-        default: return nil
-        }
+        if OttaiRegion.isSyaiFamily(apiBase) { return syaiMaterialBindDeviceVersion }
+        if apiBase == OttaiConstants.apiBaseGlobal { return globalMaterialBindDeviceVersion }
+        return nil
     }
 
     static func materialBindDeviceVersion(selectedDeviceVersion: String?, failureCode: String?) -> String? {
@@ -808,7 +807,7 @@ enum OttaiCloudClient {
             })
             return authorized() ? result : cancelled()
         }
-        if let requestedContext, requestedContext.apiBase == OttaiConstants.apiBaseSyai {
+        if let requestedContext, OttaiRegion.isSyaiFamily(requestedContext.apiBase) {
             return OttaiSyaiClient.withPreparationContext(requestedContext, stillAuthorized: stillAuthorized,
                 operation: operation) ?? cancelled()
         }

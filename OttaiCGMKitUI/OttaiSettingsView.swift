@@ -21,7 +21,7 @@ struct OttaiSettingsView: View {
     var body: some View {
         List {
             Section(header: Text("Cloud account")) {
-                statusRow(title: "Region", value: OttaiCloudRegion.current.rawValue)
+                statusRow(title: "Region", value: OttaiRegion.current.qualifiedDisplayName)
                 statusRow(title: "Sign-in", value: cgmManager.isSignedIn ? "Signed in" : "Not signed in")
                 if cgmManager.isSignedIn {
                     Button("Sign out", role: .destructive) { signOut() }

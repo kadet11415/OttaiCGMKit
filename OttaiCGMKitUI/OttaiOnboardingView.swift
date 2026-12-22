@@ -14,7 +14,8 @@ struct OttaiOnboardingView: View {
     private let manager: OttaiCGMManager
 
     @State private var step: Step = .intro
-    @State private var region: OttaiCloudRegion = .syai
+    @State private var family: OttaiFamily = .syai
+    @State private var region: OttaiRegion = .syaiGlobal
     @State private var email: String = ""
     @State private var password: String = ""
     @State private var phone: String = ""
@@ -28,7 +29,7 @@ struct OttaiOnboardingView: View {
     @State private var startDate = Date()
     @State private var showQRScanner = false
 
-    enum Step { case intro, region, signIn, smsVerify, sensors, activate }
+    enum Step { case intro, family, region, signIn, smsVerify, sensors, activate }
 
     init(manager: OttaiCGMManager? = nil,
          didComplete: ((OttaiCGMManager) -> Void)? = nil,
@@ -52,6 +53,7 @@ struct OttaiOnboardingView: View {
     private var content: some View {
         switch step {
         case .intro: introStep
+        case .family: familyStep
         case .region: regionStep
         case .signIn: emailSignInStep
         case .smsVerify: smsSignInStep
@@ -70,19 +72,49 @@ struct OttaiOnboardingView: View {
                     .foregroundColor(.secondary)
             }
             Section {
-                Button("Continue") { step = .region }
+                Button("Continue") { step = .family }
                     .buttonStyle(.borderedProminent)
                 Button("Cancel") { didCancel?() }
             }
         }
     }
 
+    /// WS-7 two-step picker: family first (Ottai / Syai), then the server
+    /// region inside that family.
+    private var familyStep: some View {
+        Form {
+            Section(header: Text("Cloud family")) {
+                Picker("Family", selection: $family) {
+                    ForEach(OttaiFamily.allCases, id: \.self) { f in
+                        Text(f.displayName).tag(f)
+                    }
+                }
+                .pickerStyle(.segmented)
+                Text(family == .ottai
+                     ? "Ottai accounts: China (phone + SMS) or Global (email + password)."
+                     : "Syai accounts: Global, Russia or China (email + password).")
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+            }
+            Section {
+                Button("Continue") {
+                    // Keep the current region when it belongs to the chosen family;
+                    // otherwise jump to that family's first region.
+                    if region.family != family { region = OttaiRegion.regions(in: family).first ?? region }
+                    step = .region
+                }
+                .buttonStyle(.borderedProminent)
+                Button("Back") { step = .intro }
+            }
+        }
+    }
+
     private var regionStep: some View {
         Form {
-            Section(header: Text("Cloud region")) {
+            Section(header: Text("\(family.displayName) server region")) {
                 Picker("Region", selection: $region) {
-                    ForEach(OttaiCloudRegion.allCases) { r in
-                        Text(r.rawValue).tag(r)
+                    ForEach(OttaiRegion.regions(in: family)) { r in
+                        Text(r.displayName).tag(r)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -96,7 +128,7 @@ struct OttaiOnboardingView: View {
                     step = region.usesSms ? .smsVerify : .signIn
                 }
                 .buttonStyle(.borderedProminent)
-                Button("Back") { step = .intro }
+                Button("Back") { step = .family }
             }
         }
     }
@@ -104,12 +136,12 @@ struct OttaiOnboardingView: View {
     private var regionHint: String {
         region.usesSms
             ? "China accounts sign in with the phone number and an SMS code."
-            : "\(region.rawValue) accounts sign in with email and password."
+            : "\(region.qualifiedDisplayName) accounts sign in with email and password."
     }
 
     private var emailSignInStep: some View {
         Form {
-            Section(header: Text("Sign in to \(region.rawValue)")) {
+            Section(header: Text("Sign in to \(region.qualifiedDisplayName)")) {
                 TextField("Email", text: $email)
                     .textInputAutocapitalization(.never)
                     .keyboardType(.emailAddress)
@@ -238,7 +270,8 @@ struct OttaiOnboardingView: View {
     // MARK: - Actions
 
     private func start() {
-        region = OttaiCloudRegion.current
+        region = OttaiRegion.current
+        family = region.family
         let saved = OttaiCGMManager.savedAccountLogin
         if region.usesSms {
             phone = saved
