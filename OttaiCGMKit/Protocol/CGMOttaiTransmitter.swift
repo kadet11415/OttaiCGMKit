@@ -404,13 +404,25 @@ final class CGMOttaiTransmitter: BluetoothTransmitter, CGMTransmitter {
                 trace("activation is already in progress", log: self.log, category: ConstantsLog.categoryCGMOttai, type: .info)
                 return
             }
-            if self.commandStatus == 3 || self.activationHasStarted {
-                trace("activation refused: this sensor has already started", log: self.log, category: ConstantsLog.categoryCGMOttai, type: .error)
-                return
-            }
-            if self.commandStatus >= 4 {
-                trace("activation refused — the sensor has ended (cmd=%{public}d) and cannot be started again", log: self.log, category: ConstantsLog.categoryCGMOttai, type: .error, self.commandStatus)
-                return
+            // NG parity: an ended sensor (cmd>=4) may be re-armed while still inside its
+            // managed lifetime (activeTime + EXTENDED_LIFETIME). Outside that window — or
+            // for a running/started sensor — the refusal guards below apply.
+            let endedRecoverable = self.commandStatus >= 4
+                && OttaiConstants.shouldAttemptEndedSensorRecovery(
+                    commandStatus: self.commandStatus,
+                    activeTimeMs: self.materials.activeTimeMs,
+                    nowMs: self.nowMs())
+            if !endedRecoverable {
+                if self.commandStatus == 3 || self.activationHasStarted {
+                    trace("activation refused: this sensor has already started", log: self.log, category: ConstantsLog.categoryCGMOttai, type: .error)
+                    return
+                }
+                if self.commandStatus >= 4 {
+                    trace("activation refused — the sensor has ended (cmd=%{public}d) and cannot be started again", log: self.log, category: ConstantsLog.categoryCGMOttai, type: .error, self.commandStatus)
+                    return
+                }
+            } else {
+                trace("re-arming ended sensor (cmd=%{public}d) inside its managed lifetime", log: self.log, category: ConstantsLog.categoryCGMOttai, type: .info, self.commandStatus)
             }
             guard self.lifetimeTransaction == nil, !self.lifetimeReadsBlocked, self.actStep == .none, !self.pendingActivation, !self.serverActivating, !self.activationRequested else {
                 trace("activation already in progress — duplicate request ignored", log: self.log, category: ConstantsLog.categoryCGMOttai, type: .info)
@@ -440,8 +452,10 @@ final class CGMOttaiTransmitter: BluetoothTransmitter, CGMTransmitter {
             }
             let saved = OttaiRegistry.loadActivationCheckpoint(self.sensorId)
             // Without a fresh status, preserve an uncertain sent command and only read it back.
+            // An ended-sensor re-arm starts a fresh intent: the previous one is already
+            // confirmed, and reusing it would trip the !intent.confirmed guard below.
             let intent: OttaiActivationAttempt
-            if let saved, saved.commandSentAtMs > 0,
+            if !endedRecoverable, let saved, saved.commandSentAtMs > 0,
                saved.matches(sensorID: self.sensorId, bluetoothID: bluetoothID, account: account) {
                 intent = saved
             } else {
