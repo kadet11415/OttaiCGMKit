@@ -196,6 +196,13 @@ final class CGMOttaiTransmitter: BluetoothTransmitter, CGMTransmitter {
     // Log only once while packets keep disagreeing with the learned size.
     var recordSizeDisagreementLogged = false
     var lastGlucoseAtMs: Int64 = 0
+    /// WS-6 (в): applicator MAC scanned from the QR code. When set, the discovery
+    /// pre-filter only lets peripherals carrying that MAC through (see
+    /// OttaiApplicatorScan). nil = no filter.
+    var scannedApplicatorMAC: String?
+    /// WS-6 (в): true once a discovery matching the applicator filter passed through.
+    var applicatorFilterMatched = false
+    private var applicatorFilterWorkItem: DispatchWorkItem?
     var lastLiveFrameAtMs: Int64 = 0
     var lastLiveNotifyAtMs: Int64 = 0
     var livePollIntervalMs: Int64 = recordIntervalMs
@@ -518,6 +525,45 @@ final class CGMOttaiTransmitter: BluetoothTransmitter, CGMTransmitter {
         }
         super.centralManager(central, didDisconnectPeripheral: peripheral, error: error)
     }
+    override func centralManager(
+        _ central: CBCentralManager,
+        didDiscover peripheral: CBPeripheral,
+        advertisementData: [String: Any],
+        rssi RSSI: NSNumber
+    ) {
+        // WS-6 (в): applicator QR pre-filter. The base didDiscover does not pass
+        // advertisement data to shouldConnectToDiscoveredPeripheral, so we filter
+        // here (G5 override pattern).
+        if let scannedMAC = scannedApplicatorMAC {
+            let mfg = advertisementData[CBAdvertisementDataManufacturerDataKey] as? Data
+            let name = (advertisementData[CBAdvertisementDataLocalNameKey] as? String) ?? peripheral.name
+            guard OttaiApplicatorScan.matches(
+                scannedMAC: scannedMAC,
+                name: name,
+                manufacturerData: mfg
+            ) else { return }
+            applicatorFilterMatched = true
+        }
+        super.centralManager(central, didDiscover: peripheral, advertisementData: advertisementData, rssi: RSSI)
+    }
+
+    /// WS-6 (в): soft applicator filter. While `mac` is set, only BLE discoveries
+    /// carrying that MAC proceed to connect; if none does within `timeout`, the
+    /// filter disarms itself and `onNoMatch` fires (user falls back to the full scan).
+    func setApplicatorFilter(mac: String?, timeout: TimeInterval = 10, onNoMatch: (() -> Void)? = nil) {
+        applicatorFilterWorkItem?.cancel()
+        applicatorFilterWorkItem = nil
+        scannedApplicatorMAC = mac
+        guard let mac else { return }
+        let item = DispatchWorkItem { [weak self] in
+            guard let self, self.scannedApplicatorMAC == mac, !self.applicatorFilterMatched else { return }
+            self.scannedApplicatorMAC = nil
+            onNoMatch?()
+        }
+        applicatorFilterWorkItem = item
+        DispatchQueue.main.asyncAfter(deadline: .now() + timeout, execute: item)
+    }
+
     override func shouldConnectToDiscoveredPeripheral(_ peripheral: CBPeripheral) -> Bool {
         rejectedIdentifiersLock.lock()
         let rejected = rejectedPeripheralIdentifiers.contains(peripheral.identifier.uuidString)
