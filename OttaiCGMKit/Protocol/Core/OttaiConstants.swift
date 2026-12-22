@@ -186,18 +186,25 @@ enum OttaiConstants {
         (value >= minActiveExpireMs && value <= maxActiveExpireMs) ? value : 0
     }
 
-    /// The lifetimes to try during activation, longest first.
+    /// The lifetimes to try during activation, longest first. Mirrors JugglucoNG
+    /// (OttaiConstants.activationMaxActiveCandidatesMs): a cloud-reported lifetime
+    /// longer than the 30-day ladder is requested FIRST (up to the 45-day sanitize
+    /// cap), then the 30...15-day ladder, then the cloud value for sub-ladder
+    /// durations. Duplicates removed, order kept.
     static func activationMaxActiveCandidatesMs(cloudActiveExpireMs: Int64) -> [Int64] {
         let cloudMs = sanitizeActiveExpireMs(cloudActiveExpireMs) > 0
             ? sanitizeActiveExpireMs(cloudActiveExpireMs)
             : defaultActiveExpireMs
         var candidates: [Int64] = []
+        if cloudMs > extendedLifetimeMs {
+            candidates.append(cloudMs)
+        }
         var days = extendedLifetimeDays
         while days >= 15 {
             candidates.append(days * 24 * 3600 * 1000)
             days -= 1
         }
-        candidates.append(min(cloudMs, extendedLifetimeMs))
+        candidates.append(cloudMs)
         // remove doubles, keep the order
         var seen = Set<Int64>()
         return candidates.filter { seen.insert($0).inserted }

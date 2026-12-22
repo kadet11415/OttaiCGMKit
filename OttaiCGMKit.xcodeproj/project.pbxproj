@@ -42,6 +42,7 @@
 		516B84374B5E2545C46235F4 /* OSLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC59A22E1C6DA618F8C6DC28 /* OSLog.swift */; };
 		53D1D7E2D1E6643756081E4C /* OttaiCloudClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EBE89224109D0783DCBC2EC /* OttaiCloudClient.swift */; };
 		554D34E0771C3E8A7B7D7600 /* OttaiSecretsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1580BB7347E5487BD77B41 /* OttaiSecretsTests.swift */; };
+		A2A1B40CDEB24A4EAF59BE47 /* OttaiLifetimeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDCE6B92EFCD4E2D9238BE1D /* OttaiLifetimeTests.swift */; };
 		CF97FF1D00834CB2A8E1A27E /* OttaiLifecycleStatusTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6333CAA0C6D94C13A8900EB8 /* OttaiLifecycleStatusTests.swift */; };
 		C752BAAF56674EF48E80AACA /* OttaiApplicatorScanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B65527104054D2CBDEAC5D2 /* OttaiApplicatorScanTests.swift */; };
 		F5A03768F3EC47039AAB33B9 /* SyaiAlertConditionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A183AE5E0134E1F81F1DCE7 /* SyaiAlertConditionTests.swift */; };
@@ -268,6 +269,7 @@
 		B83CF6271A5535F88249FC11 /* SavitzkyGolaySmoothableArray.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SavitzkyGolaySmoothableArray.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Support/SavitzkyGolaySmoothableArray.swift; sourceTree = "<group>"; };
 		BA710F97CEFD199DE6337AF1 /* OttaiRegistry.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiRegistry.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKit/Protocol/Core/OttaiRegistry.swift; sourceTree = "<group>"; };
 		BB1580BB7347E5487BD77B41 /* OttaiSecretsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiSecretsTests.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitTests/OttaiSecretsTests.swift; sourceTree = "<group>"; };
+		EDCE6B92EFCD4E2D9238BE1D /* OttaiLifetimeTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiLifetimeTests.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitTests/OttaiLifetimeTests.swift; sourceTree = "<group>"; };
 		6333CAA0C6D94C13A8900EB8 /* OttaiLifecycleStatusTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiLifecycleStatusTests.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitTests/OttaiLifecycleStatusTests.swift; sourceTree = "<group>"; };
 		1B65527104054D2CBDEAC5D2 /* OttaiApplicatorScanTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OttaiApplicatorScanTests.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitTests/OttaiApplicatorScanTests.swift; sourceTree = "<group>"; };
 		3A183AE5E0134E1F81F1DCE7 /* SyaiAlertConditionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SyaiAlertConditionTests.swift; path = ../../LoopWorkspace/OttaiCGMKit/OttaiCGMKitTests/SyaiAlertConditionTests.swift; sourceTree = "<group>"; };
@@ -364,6 +366,7 @@
 				3A183AE5E0134E1F81F1DCE7 /* SyaiAlertConditionTests.swift */,
 				1B65527104054D2CBDEAC5D2 /* OttaiApplicatorScanTests.swift */,
 				6333CAA0C6D94C13A8900EB8 /* OttaiLifecycleStatusTests.swift */,
+				EDCE6B92EFCD4E2D9238BE1D /* OttaiLifetimeTests.swift */,
 			);
 			name = OttaiCGMKitTests;
 			sourceTree = "<group>";
@@ -794,6 +797,7 @@
 				F5A03768F3EC47039AAB33B9 /* SyaiAlertConditionTests.swift in Sources */,
 				C752BAAF56674EF48E80AACA /* OttaiApplicatorScanTests.swift in Sources */,
 				CF97FF1D00834CB2A8E1A27E /* OttaiLifecycleStatusTests.swift in Sources */,
+				A2A1B40CDEB24A4EAF59BE47 /* OttaiLifetimeTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
