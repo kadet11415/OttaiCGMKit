@@ -465,11 +465,25 @@ enum OttaiSyaiClient {
         let ok = code.isEmpty || code == "200" || code.caseInsensitiveCompare("OK") == .orderedSame || code.caseInsensitiveCompare("SUCCESS") == .orderedSame
         if !(200 ... 299).contains(r.status) || !ok {
             let msg = [anyToString(r.json?["message"]), anyToString(r.json?["msg"]), anyToString(r.json?["detailMessage"])].first { !$0.isEmpty } ?? ""
-            recordFailure(OttaiCloudClient.CloudFailure(text: "http=\(r.status) biz=\(code) \(msg.prefix(120))".trimmingCharacters(in: .whitespaces), code: code, httpStatus: r.status))
+            // WS-2: known Syai business codes get the human mapping (plus the
+            // region hint when a wrong tenant is as likely as a wrong password);
+            // unknown codes keep the raw "http=... biz=..." shape.
+            let text = loginErrorText(code)
+                ?? "http=\(r.status) biz=\(code) \(msg.prefix(120))".trimmingCharacters(in: .whitespaces)
+            recordFailure(OttaiCloudClient.CloudFailure(text: text, code: code, httpStatus: r.status))
             return nil
         }
         recordFailure(nil)
         return r.json ?? [:]
+    }
+
+    /// WS-2: human-readable text for a Syai server business code, mapped through
+    /// the vendored donor `SyaiLoginErrorCode`. Nil for unknown/empty codes so
+    /// the caller keeps its raw failure shape. Control flow never depends on it.
+    static func loginErrorText(_ code: String) -> String? {
+        guard let errorCode = SyaiLoginErrorCode(rawValue: code) else { return nil }
+        guard errorCode.suggestsRegionMismatch else { return errorCode.description }
+        return errorCode.description + ". " + SyaiLoginErrorCode.regionMismatchHint
     }
 
     private static func baseHeaders(_ req: inout URLRequest, productModel withModel: Bool) {
